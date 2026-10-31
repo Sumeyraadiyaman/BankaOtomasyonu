@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="BankaOtomasyonu.BLL/BankaOtomasyonu.BLL.csproj" />
+  <Project Path="BankaOtomasyonu.DAL/BankaOtomasyonu.DAL.csproj" />
+  <Project Path="BankaOtomasyonu.Entities/BankaOtomasyonu.Entities.csproj" />
+  <Project Path="BankaOtomasyonu.UI/BankaOtomasyonu.UI.csproj" />
+</Solution>
