@@ -24,4 +24,5 @@ public class Sube
     public string? Telefon { get; set; }
 
     public List<Personel> Personeller { get; set; } = new();
+    public List<Hesap> Hesaplar { get; set; } = new();
 }

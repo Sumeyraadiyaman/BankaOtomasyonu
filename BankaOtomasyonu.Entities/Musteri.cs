@@ -26,6 +26,7 @@ public class Musteri
     public string? Adres { get; set; }
     public DateTime KayitTarihi { get; set; } = DateTime.Now;
     public bool AktifMi { get; set; } = true;
+    public List<Hesap> Hesaplar { get; set; } = new();
 
     public string AdSoyad => $"{Ad} {Soyad}";
 
