@@ -22,53 +22,97 @@
         ///  Required method for Designer support - do not modify
         ///  the contents of this method with the code editor.
         /// </summary>
-        private void InitializeComponent() {
-            components = new System.ComponentModel.Container();
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(AnaForm));
             ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-
-            ((System.ComponentModel.ISupportInitialize)(ribbonControl1)).BeginInit();
-
+            btnMusteriler = new DevExpress.XtraBars.BarButtonItem();
+            btnHesaplar = new DevExpress.XtraBars.BarButtonItem();
+            btnIslemler = new DevExpress.XtraBars.BarButtonItem();
+            btnSubeler = new DevExpress.XtraBars.BarButtonItem();
+            btnPersoneller = new DevExpress.XtraBars.BarButtonItem();
+            ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             SuspendLayout();
             // 
             // ribbonControl1
             // 
+            ribbonControl1.EmptyAreaImageOptions.ImagePadding = new Padding(35, 37, 35, 37);
             ribbonControl1.ExpandCollapseItem.Id = 0;
-            ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] {
-            ribbonControl1.ExpandCollapseItem});
-            ribbonControl1.Location = new System.Drawing.Point(0, 0);
-            ribbonControl1.MaxItemId = 1;
+            ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl1.ExpandCollapseItem, btnMusteriler, btnHesaplar, btnIslemler, btnSubeler, btnPersoneller });
+            ribbonControl1.Location = new Point(0, 0);
+            ribbonControl1.Margin = new Padding(4, 4, 4, 4);
+            ribbonControl1.MaxItemId = 6;
             ribbonControl1.Name = "ribbonControl1";
-            ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] {
-            ribbonPage1});
-            ribbonControl1.Size = new System.Drawing.Size(758, 144);
+            ribbonControl1.OptionsMenuMinWidth = 385;
+            ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
+            ribbonControl1.Size = new Size(884, 193);
             // 
             // ribbonPage1
             // 
-            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] {
-            ribbonPageGroup1});
+            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroup1 });
             ribbonPage1.Name = "ribbonPage1";
-            ribbonPage1.Text = "ribbonPage1";
+            ribbonPage1.Text = "Banka İşlemleri";
             // 
             // ribbonPageGroup1
             // 
+            ribbonPageGroup1.ItemLinks.Add(btnMusteriler);
+            ribbonPageGroup1.ItemLinks.Add(btnHesaplar);
+            ribbonPageGroup1.ItemLinks.Add(btnIslemler);
+            ribbonPageGroup1.ItemLinks.Add(btnSubeler);
+            ribbonPageGroup1.ItemLinks.Add(btnPersoneller);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
-            ribbonPageGroup1.Text = "ribbonPageGroup1";
-
+            ribbonPageGroup1.Text = "Yönetim";
             // 
-            // Form1
+            // btnMusteriler
             // 
-            AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            ClientSize = new System.Drawing.Size(758, 360);
+            btnMusteriler.Caption = "Müşteriler";
+            btnMusteriler.Id = 1;
+            btnMusteriler.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnMusteriler.ImageOptions.SvgImage");
+            btnMusteriler.Name = "btnMusteriler";
+            // 
+            // btnHesaplar
+            // 
+            btnHesaplar.Caption = "Hesaplar";
+            btnHesaplar.Id = 2;
+            btnHesaplar.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnHesaplar.ImageOptions.SvgImage");
+            btnHesaplar.Name = "btnHesaplar";
+            // 
+            // btnIslemler
+            // 
+            btnIslemler.Caption = "İşlemler";
+            btnIslemler.Id = 3;
+            btnIslemler.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnIslemler.ImageOptions.SvgImage");
+            btnIslemler.Name = "btnIslemler";
+            // 
+            // btnSubeler
+            // 
+            btnSubeler.Caption = "Şubeler";
+            btnSubeler.Id = 4;
+            btnSubeler.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnSubeler.ImageOptions.SvgImage");
+            btnSubeler.Name = "btnSubeler";
+            // 
+            // btnPersoneller
+            // 
+            btnPersoneller.Caption = "Personeller";
+            btnPersoneller.Id = 5;
+            btnPersoneller.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnPersoneller.ImageOptions.SvgImage");
+            btnPersoneller.Name = "btnPersoneller";
+            // 
+            // AnaForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 16F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(884, 443);
             Controls.Add(ribbonControl1);
-            Name = "Form1";
+            Margin = new Padding(4, 4, 4, 4);
+            Name = "AnaForm";
             Ribbon = ribbonControl1;
-            Text = "Form1";
-            ((System.ComponentModel.ISupportInitialize)(ribbonControl1)).EndInit();
-
+            Text = "Banka Otomasyonu";
+            ((System.ComponentModel.ISupportInitialize)ribbonControl1).EndInit();
             ResumeLayout(false);
+            PerformLayout();
 
         }
 
@@ -77,5 +121,12 @@
         private DevExpress.XtraBars.Ribbon.RibbonControl ribbonControl1;
         private DevExpress.XtraBars.Ribbon.RibbonPage ribbonPage1;
         private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup1;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem1;
+        private DevExpress.XtraBars.BarButtonItem btnMusteriler;
+        private DevExpress.XtraBars.BarButtonItem btnHesaplar;
+        private DevExpress.XtraBars.BarButtonItem btn;
+        private DevExpress.XtraBars.BarButtonItem btnIslemler;
+        private DevExpress.XtraBars.BarButtonItem btnSubeler;
+        private DevExpress.XtraBars.BarButtonItem btnPersoneller;
     }
 }
