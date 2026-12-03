@@ -13,4 +13,8 @@
     <ProjectReference Include="..\BankaOtomasyonu.Entities\BankaOtomasyonu.Entities.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Design" Version="26.1.*" />
+  </ItemGroup>
+
 </Project>
