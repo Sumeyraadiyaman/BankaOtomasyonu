@@ -7,6 +7,9 @@ public partial class AnaForm : RibbonForm
     public AnaForm()
     {
         InitializeComponent();
+                var personel = BankaOtomasyonu.BLL.Oturum.AktifPersonel;
+        if (personel != null)
+            Text = $"Banka Otomasyonu - {personel.AdSoyad} ({personel.Sube.SubeAdi})";
     }
 
     private void btnMusteriler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)

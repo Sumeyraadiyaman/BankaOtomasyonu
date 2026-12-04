@@ -5,6 +5,13 @@ using BankaOtomasyonu.Entities;
 using Microsoft.EntityFrameworkCore;
 
 Console.OutputEncoding = Encoding.UTF8;
+// Yönetici komutu: dotnet run --project BankaOtomasyonu.KonsolTest -- sifre-belirle <kullaniciAdi> <sifre>
+if (args.Length == 3 && args[0] == "sifre-belirle")
+{
+    new PersonelServisi().SifreBelirle(args[1], args[2]);
+    Console.WriteLine($"'{args[1]}' kullanıcısının şifresi güncellendi.");
+    return;
+}
 
 // ---------- 1) Örnek veriler (veritabanı boşsa) ----------
 using (var db = new BankaContext())

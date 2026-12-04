@@ -15,10 +15,5 @@ public static class Oturum
         AktifPersonel = personel;
     }
 
-    // GEÇİCİ: Giriş ekranı yapılana kadar ilk personelle oturum açar.
-    public static void GeciciOturumAc()
-    {
-        using var db = new BankaContext();
-        AktifPersonel = db.Personeller.First();
-    }
+   
 }

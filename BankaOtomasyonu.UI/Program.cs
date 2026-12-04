@@ -11,8 +11,13 @@ namespace BankaOtomasyonu.UI
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            BankaOtomasyonu.BLL.Oturum.GeciciOturumAc();
+            using (var giris = new GirisForm())
+            {
+                if (giris.ShowDialog() != DialogResult.OK)
+                    return;
+            }
             Application.Run(new AnaForm());
+
         }
     }
 }
