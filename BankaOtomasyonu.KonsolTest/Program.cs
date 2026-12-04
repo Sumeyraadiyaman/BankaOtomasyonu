@@ -12,6 +12,12 @@ if (args.Length == 3 && args[0] == "sifre-belirle")
     Console.WriteLine($"'{args[1]}' kullanıcısının şifresi güncellendi.");
     return;
 }
+// Yönetici komutu: dotnet run --project BankaOtomasyonu.KonsolTest -- demo-veri
+if (args.Length == 1 && args[0] == "demo-veri")
+{
+    DemoVerileriEkle();
+    return;
+}
 
 // ---------- 1) Örnek veriler (veritabanı boşsa) ----------
 using (var db = new BankaContext())
@@ -79,4 +85,88 @@ static void Test(string ad, Action islem)
     {
         Console.WriteLine($"[HATA] {ad} → {ex.Message}");
     }
+}
+static void DemoVerileriEkle()
+{
+    using var db = new BankaContext();
+
+    if (db.Musteriler.Any(m => m.TcKimlikNo == "34567890124"))
+    {
+        Console.WriteLine("Demo verileri zaten eklenmiş.");
+        return;
+    }
+
+    // ---------- Şubeler ve personel ----------
+    Sube merkez = db.Subeler.First(s => s.SubeKodu == "0101");
+    Sube universite = db.Subeler.FirstOrDefault(s => s.SubeKodu == "0102")
+        ?? new Sube { SubeKodu = "0102", SubeAdi = "Elazığ Üniversite Şubesi", Sehir = "Elazığ" };
+
+    Personel yonetici = db.Personeller.First(p => p.KullaniciAdi == "test");
+    Personel gise = db.Personeller.FirstOrDefault(p => p.KullaniciAdi == "gise1") ?? yonetici;
+
+    DateTime baslangic = DateTime.Today.AddDays(-95);
+    string Iban(int no) => $"TR{no:D24}";
+
+    // ---------- Müşteriler ----------
+    var zeynep = new Musteri { TcKimlikNo = "34567890124", Ad = "Zeynep", Soyad = "Demir", DogumTarihi = new DateOnly(1995, 4, 12), Telefon = "05321234567", Eposta = "zeynep.demir@ornek.com", KayitTarihi = baslangic };
+    var aliCan = new Musteri { TcKimlikNo = "45678901236", Ad = "Ali Can", Soyad = "Öztürk", DogumTarihi = new DateOnly(1988, 9, 3), Telefon = "05339876543", KayitTarihi = baslangic };
+    var elif = new Musteri { TcKimlikNo = "56789012348", Ad = "Elif", Soyad = "Şahin", DogumTarihi = new DateOnly(2003, 1, 22), Telefon = "05051112233", Eposta = "elif.sahin@ornek.com", KayitTarihi = baslangic };
+    var hasan = new Musteri { TcKimlikNo = "67890123450", Ad = "Hasan", Soyad = "Yıldız", DogumTarihi = new DateOnly(1965, 11, 30), Telefon = "05423334455", Adres = "Çaydaçıra Mah. Elazığ", KayitTarihi = baslangic };
+    var fatma = new Musteri { TcKimlikNo = "78901234562", Ad = "Fatma", Soyad = "Arslan", DogumTarihi = new DateOnly(1979, 6, 18), Telefon = "05445556677", KayitTarihi = baslangic };
+
+    // ---------- Hesaplar ----------
+    var zeynepVadesiz = new VadesizHesap { Iban = Iban(10), Musteri = zeynep, Sube = merkez, AcilisTarihi = baslangic };
+    var aliVadesiz = new VadesizHesap { Iban = Iban(11), Musteri = aliCan, Sube = merkez, AcilisTarihi = baslangic };
+    var aliDolar = new VadesizHesap { Iban = Iban(12), Musteri = aliCan, Sube = merkez, ParaBirimi = ParaBirimi.USD, AcilisTarihi = baslangic };
+    var elifVadesiz = new VadesizHesap { Iban = Iban(13), Musteri = elif, Sube = universite, AcilisTarihi = baslangic };
+    var hasanVadesiz = new VadesizHesap { Iban = Iban(14), Musteri = hasan, Sube = merkez, AcilisTarihi = baslangic };
+    var hasanVadeli = new VadeliHesap { Iban = Iban(15), Musteri = hasan, Sube = merkez, AcilisTarihi = baslangic, FaizOrani = 42.5m, VadeBitisTarihi = DateOnly.FromDateTime(DateTime.Today.AddMonths(2)) };
+    var fatmaVadesiz = new VadesizHesap { Iban = Iban(16), Musteri = fatma, Sube = universite, AcilisTarihi = baslangic };
+    var fatmaEuro = new VadesizHesap { Iban = Iban(17), Musteri = fatma, Sube = universite, ParaBirimi = ParaBirimi.EUR, AcilisTarihi = baslangic };
+
+    db.Hesaplar.AddRange(zeynepVadesiz, aliVadesiz, aliDolar, elifVadesiz, hasanVadesiz, hasanVadeli, fatmaVadesiz, fatmaEuro);
+
+    // ---------- İşlemler için yardımcılar ----------
+    void Yatir(Hesap h, decimal tutar, int gunOnce, string? aciklama, Personel p)
+    {
+        h.ParaYatir(tutar);
+        db.Islemler.Add(new Islem { IslemTuru = IslemTuru.ParaYatirma, Tutar = tutar, Hesap = h, Personel = p, IslemTarihi = DateTime.Now.AddDays(-gunOnce), Aciklama = aciklama });
+    }
+
+    void Cek(Hesap h, decimal tutar, int gunOnce, string? aciklama, Personel p)
+    {
+        h.ParaCek(tutar);
+        db.Islemler.Add(new Islem { IslemTuru = IslemTuru.ParaCekme, Tutar = tutar, Hesap = h, Personel = p, IslemTarihi = DateTime.Now.AddDays(-gunOnce), Aciklama = aciklama });
+    }
+
+    void Havale(Hesap gonderen, Hesap alici, decimal tutar, int gunOnce, string? aciklama, Personel p)
+    {
+        gonderen.ParaCek(tutar);
+        alici.ParaYatir(tutar);
+        db.Islemler.Add(new Islem { IslemTuru = IslemTuru.Havale, Tutar = tutar, Hesap = gonderen, KarsiHesap = alici, Personel = p, IslemTarihi = DateTime.Now.AddDays(-gunOnce), Aciklama = aciklama });
+    }
+
+    // ---------- Son 3 ayın işlemleri (eskiden yeniye) ----------
+    Yatir(zeynepVadesiz, 28_000m, 90, "Maaş", gise);
+    Havale(zeynepVadesiz, hasanVadesiz, 9_000m, 88, "Kira", gise);
+    Yatir(aliVadesiz, 45_000m, 85, "Maaş", gise);
+    Cek(aliVadesiz, 5_000m, 80, "Nakit çekim", gise);
+    Yatir(elifVadesiz, 3_500m, 75, "Burs", gise);
+    Yatir(hasanVadesiz, 60_000m, 70, "Emekli ikramiyesi", yonetici);
+    Yatir(hasanVadeli, 150_000m, 70, "Vadeli mevduat", yonetici);
+    Yatir(zeynepVadesiz, 28_000m, 60, "Maaş", gise);
+    Havale(zeynepVadesiz, hasanVadesiz, 9_000m, 58, "Kira", gise);
+    Yatir(aliDolar, 2_000m, 55, "Döviz alımı", gise);
+    Cek(elifVadesiz, 1_200m, 45, "Kitap ve kırtasiye", gise);
+    Yatir(zeynepVadesiz, 28_000m, 30, "Maaş", gise);
+    Havale(zeynepVadesiz, hasanVadesiz, 9_000m, 28, "Kira", gise);
+    Yatir(fatmaEuro, 1_500m, 25, "Döviz alımı", gise);
+    Yatir(fatmaVadesiz, 15_000m, 20, "Maaş", gise);
+    Havale(fatmaVadesiz, elifVadesiz, 2_000m, 15, "Harçlık", gise);
+    Cek(aliVadesiz, 12_000m, 10, "Araç taksidi", gise);
+    Cek(zeynepVadesiz, 3_000m, 5, "Nakit çekim", gise);
+    Yatir(elifVadesiz, 3_500m, 2, "Burs", gise);
+
+    db.SaveChanges();
+    Console.WriteLine("Demo verileri eklendi: 5 müşteri, 8 hesap, 19 işlem.");
 }
