@@ -9,7 +9,7 @@ using DevExpress.XtraLayout;
 
 namespace BankaOtomasyonu.UI;
 
-public partial class HesapForm : XtraForm
+public partial class HesapForm : KernelForm
 {
     private readonly HesapServisi _servis = new();
     private int? _seciliId;

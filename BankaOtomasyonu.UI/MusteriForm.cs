@@ -7,7 +7,7 @@ using DevExpress.XtraLayout;
 
 namespace BankaOtomasyonu.UI;
 
-public partial class MusteriForm : XtraForm
+public partial class MusteriForm : KernelForm
 {
     private readonly MusteriServisi _servis = new();
     private Musteri? _secili;

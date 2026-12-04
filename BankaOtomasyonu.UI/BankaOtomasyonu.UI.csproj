@@ -31,5 +31,11 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+	<PropertyGroup>
+		<ApplicationIcon>Assets\kernel-logo.ico</ApplicationIcon>
+	</PropertyGroup>
 
+	<ItemGroup>
+		<None Update="Assets\**\*" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
 </Project>

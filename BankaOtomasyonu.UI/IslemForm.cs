@@ -9,7 +9,7 @@ using DevExpress.XtraLayout;
 
 namespace BankaOtomasyonu.UI;
 
-public partial class IslemForm : XtraForm
+public partial class IslemForm : KernelForm
 {
     private readonly IslemServisi _islemServisi = new();
     private readonly HesapServisi _hesapServisi = new();

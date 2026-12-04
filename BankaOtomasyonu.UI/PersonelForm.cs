@@ -8,7 +8,7 @@ using DevExpress.XtraLayout;
 
 namespace BankaOtomasyonu.UI;
 
-public partial class PersonelForm : XtraForm
+public partial class PersonelForm : KernelForm
 {
     private readonly PersonelServisi _servis = new();
     private readonly SubeServisi _subeServisi = new();

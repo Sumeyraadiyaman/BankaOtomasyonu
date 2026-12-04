@@ -7,7 +7,7 @@ using DevExpress.XtraLayout;
 
 namespace BankaOtomasyonu.UI;
 
-public partial class SubeForm : XtraForm
+public partial class SubeForm : KernelForm
 {
     private readonly SubeServisi _servis = new();
     private Sube? _secili;

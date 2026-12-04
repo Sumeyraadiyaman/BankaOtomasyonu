@@ -4,7 +4,7 @@ using DevExpress.XtraEditors.Controls;
 
 namespace BankaOtomasyonu.UI;
 
-public partial class AnalizForm : XtraForm
+public partial class AnalizForm : KernelForm
 {
     private readonly MusteriAnaliziServisi _analizServisi = new(new OllamaServisi());
     private readonly MusteriServisi _musteriServisi = new();

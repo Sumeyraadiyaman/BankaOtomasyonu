@@ -4,7 +4,7 @@ using DevExpress.XtraLayout;
 
 namespace BankaOtomasyonu.UI;
 
-public partial class GirisForm : XtraForm
+public partial class GirisForm : KernelForm
 {
     private const int MaksimumDeneme = 3;
 
