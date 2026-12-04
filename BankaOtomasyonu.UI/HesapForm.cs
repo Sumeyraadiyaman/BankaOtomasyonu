@@ -90,17 +90,23 @@ public partial class HesapForm : XtraForm
         btnSil.Text = "Seçili Hesabı Sil";
 
         layout.BeginUpdate();
-        layout.Root.AddItem("Müşteri", lkpMusteri);
-        layout.Root.AddItem("Şube", lkpSube);
-        layout.Root.AddItem("Para Birimi", cmbParaBirimi);
-        layout.Root.AddItem("Hesap Türü", rdTur);
-        layout.Root.AddItem("Faiz Oranı (%)", spnFaiz);
-        layout.Root.AddItem("Vade Bitişi", dtVade);
-        layout.Root.AddItem("", btnHesapAc).TextVisible = false;
-        lblSecili.Text = "Listeden bir hesap seçin";
-        layout.Root.AddItem("Seçili Hesap", lblSecili);
-        layout.Root.AddItem("", btnDurum).TextVisible = false;
-        layout.Root.AddItem("", btnSil).TextVisible = false;
+
+        var grpYeni = layout.Root.AddGroup();
+        grpYeni.Text = "Yeni Hesap Aç";
+        grpYeni.AddItem("Müşteri", lkpMusteri);
+        grpYeni.AddItem("Şube", lkpSube);
+        grpYeni.AddItem("Para Birimi", cmbParaBirimi);
+        grpYeni.AddItem("Hesap Türü", rdTur);
+        grpYeni.AddItem("Faiz Oranı (%)", spnFaiz);
+        grpYeni.AddItem("Vade Bitişi", dtVade);
+        grpYeni.AddItem("", btnHesapAc).TextVisible = false;
+
+        var grpSecili = layout.Root.AddGroup();
+        grpSecili.Text = "Listede Seçili Hesap";
+        grpSecili.AddItem("Hesap", lblSecili);
+        grpSecili.AddItem("", btnDurum).TextVisible = false;
+        grpSecili.AddItem("", btnSil).TextVisible = false;
+
         layout.Root.AddItem(new EmptySpaceItem());
         layout.EndUpdate();
 
@@ -165,7 +171,7 @@ public partial class HesapForm : XtraForm
         _seciliId = satir?.Id;
         lblSecili.Text = satir == null
             ? "Listeden bir hesap seçin"
-            : $"{satir.Musteri} ({satir.Bakiye:N2} {satir.ParaBirimi})";
+                        : $"{satir.Musteri} - {satir.HesapTuru} ({satir.Bakiye:N2} {satir.ParaBirimi})";
     }
 
     // ---------- Butonlar ----------
