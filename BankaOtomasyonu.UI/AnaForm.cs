@@ -15,4 +15,10 @@ public partial class AnaForm : RibbonForm
         form.ShowDialog(this);
 
     }
+
+    private void btnHesaplar_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        using var form = new HesapForm();
+        form.ShowDialog(this);
+    }
 }

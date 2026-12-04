@@ -63,6 +63,7 @@
             btnHesaplar.Id = 2;
             btnHesaplar.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnHesaplar.ImageOptions.SvgImage");
             btnHesaplar.Name = "btnHesaplar";
+            btnHesaplar.ItemClick += btnHesaplar_ItemClick;
             // 
             // btnIslemler
             // 
