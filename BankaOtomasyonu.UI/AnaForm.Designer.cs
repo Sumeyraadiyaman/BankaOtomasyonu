@@ -33,6 +33,7 @@
             btnPersoneller = new DevExpress.XtraBars.BarButtonItem();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            btnAnaliz = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             SuspendLayout();
             // 
@@ -40,10 +41,10 @@
             // 
             ribbonControl1.EmptyAreaImageOptions.ImagePadding = new Padding(35, 37, 35, 37);
             ribbonControl1.ExpandCollapseItem.Id = 0;
-            ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl1.ExpandCollapseItem, btnMusteriler, btnHesaplar, btnIslemler, btnSubeler, btnPersoneller });
+            ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl1.ExpandCollapseItem, btnMusteriler, btnHesaplar, btnIslemler, btnSubeler, btnPersoneller, btnAnaliz });
             ribbonControl1.Location = new Point(0, 0);
             ribbonControl1.Margin = new Padding(4);
-            ribbonControl1.MaxItemId = 6;
+            ribbonControl1.MaxItemId = 7;
             ribbonControl1.Name = "ribbonControl1";
             ribbonControl1.OptionsMenuMinWidth = 385;
             ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1 });
@@ -100,8 +101,18 @@
             ribbonPageGroup1.ItemLinks.Add(btnIslemler);
             ribbonPageGroup1.ItemLinks.Add(btnSubeler);
             ribbonPageGroup1.ItemLinks.Add(btnPersoneller);
+            ribbonPageGroup1.ItemLinks.Add(btnAnaliz);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
             ribbonPageGroup1.Text = "Yönetim";
+            // 
+            // btnAnaliz
+            // 
+            btnAnaliz.Caption = "Yapay Zeka Analizi";
+            btnAnaliz.Id = 6;
+            btnAnaliz.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnAnaliz.ImageOptions.SvgImage");
+            btnAnaliz.Name = "btnAnaliz";
+            btnAnaliz.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnAnaliz.ItemClick += barButtonItem2_ItemClick;
             // 
             // AnaForm
             // 
@@ -131,5 +142,6 @@
         private DevExpress.XtraBars.BarButtonItem btnIslemler;
         private DevExpress.XtraBars.BarButtonItem btnSubeler;
         private DevExpress.XtraBars.BarButtonItem btnPersoneller;
+        private DevExpress.XtraBars.BarButtonItem btnAnaliz;
     }
 }

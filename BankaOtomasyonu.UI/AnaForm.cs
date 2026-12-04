@@ -27,4 +27,10 @@ public partial class AnaForm : RibbonForm
         using var form = new IslemForm();
         form.ShowDialog(this);
     }
+
+    private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        using var form = new AnalizForm();
+        form.ShowDialog(this);
+    }
 }
