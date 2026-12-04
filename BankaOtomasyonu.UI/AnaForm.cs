@@ -2,8 +2,17 @@
 
 namespace BankaOtomasyonu.UI;
 
-public partial class AnaForm : RibbonForm {
-    public AnaForm() {
+public partial class AnaForm : RibbonForm
+{
+    public AnaForm()
+    {
         InitializeComponent();
+    }
+
+    private void btnMusteriler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        using var form = new MusteriForm();
+        form.ShowDialog(this);
+
     }
 }
