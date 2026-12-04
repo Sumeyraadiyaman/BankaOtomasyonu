@@ -21,4 +21,10 @@ public partial class AnaForm : RibbonForm
         using var form = new HesapForm();
         form.ShowDialog(this);
     }
+
+    private void btnIslemler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        using var form = new IslemForm();
+        form.ShowDialog(this);
+    }
 }

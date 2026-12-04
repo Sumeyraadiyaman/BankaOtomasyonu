@@ -71,6 +71,7 @@
             btnIslemler.Id = 3;
             btnIslemler.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnIslemler.ImageOptions.SvgImage");
             btnIslemler.Name = "btnIslemler";
+            btnIslemler.ItemClick += btnIslemler_ItemClick;
             // 
             // btnSubeler
             // 
