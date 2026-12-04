@@ -1,4 +1,6 @@
 ﻿using DevExpress.XtraBars.Ribbon;
+using BankaOtomasyonu.BLL;
+using DevExpress.XtraEditors;
 
 namespace BankaOtomasyonu.UI;
 
@@ -7,7 +9,7 @@ public partial class AnaForm : RibbonForm
     public AnaForm()
     {
         InitializeComponent();
-                var personel = BankaOtomasyonu.BLL.Oturum.AktifPersonel;
+        var personel = BankaOtomasyonu.BLL.Oturum.AktifPersonel;
         if (personel != null)
             Text = $"Banka Otomasyonu - {personel.AdSoyad} ({personel.Sube.SubeAdi})";
     }
@@ -34,6 +36,18 @@ public partial class AnaForm : RibbonForm
     private void barButtonItem2_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
     {
         using var form = new AnalizForm();
+        form.ShowDialog(this);
+    }
+
+    private void btnSubeler_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        if (!Oturum.YoneticiMi)
+        {
+            XtraMessageBox.Show("Bu ekranı sadece yöneticiler açabilir.", "Yetki Yok", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        using var form = new SubeForm();
         form.ShowDialog(this);
     }
 }

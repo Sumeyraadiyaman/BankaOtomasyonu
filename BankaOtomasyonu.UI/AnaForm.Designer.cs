@@ -31,9 +31,9 @@
             btnIslemler = new DevExpress.XtraBars.BarButtonItem();
             btnSubeler = new DevExpress.XtraBars.BarButtonItem();
             btnPersoneller = new DevExpress.XtraBars.BarButtonItem();
+            btnAnaliz = new DevExpress.XtraBars.BarButtonItem();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
-            btnAnaliz = new DevExpress.XtraBars.BarButtonItem();
             ((System.ComponentModel.ISupportInitialize)ribbonControl1).BeginInit();
             SuspendLayout();
             // 
@@ -80,6 +80,7 @@
             btnSubeler.Id = 4;
             btnSubeler.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnSubeler.ImageOptions.SvgImage");
             btnSubeler.Name = "btnSubeler";
+            btnSubeler.ItemClick += btnSubeler_ItemClick;
             // 
             // btnPersoneller
             // 
@@ -87,6 +88,15 @@
             btnPersoneller.Id = 5;
             btnPersoneller.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnPersoneller.ImageOptions.SvgImage");
             btnPersoneller.Name = "btnPersoneller";
+            // 
+            // btnAnaliz
+            // 
+            btnAnaliz.Caption = "Yapay Zeka Analizi";
+            btnAnaliz.Id = 6;
+            btnAnaliz.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnAnaliz.ImageOptions.SvgImage");
+            btnAnaliz.Name = "btnAnaliz";
+            btnAnaliz.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
+            btnAnaliz.ItemClick += barButtonItem2_ItemClick;
             // 
             // ribbonPage1
             // 
@@ -104,15 +114,6 @@
             ribbonPageGroup1.ItemLinks.Add(btnAnaliz);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
             ribbonPageGroup1.Text = "Yönetim";
-            // 
-            // btnAnaliz
-            // 
-            btnAnaliz.Caption = "Yapay Zeka Analizi";
-            btnAnaliz.Id = 6;
-            btnAnaliz.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnAnaliz.ImageOptions.SvgImage");
-            btnAnaliz.Name = "btnAnaliz";
-            btnAnaliz.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonItemStyles.Large;
-            btnAnaliz.ItemClick += barButtonItem2_ItemClick;
             // 
             // AnaForm
             // 
