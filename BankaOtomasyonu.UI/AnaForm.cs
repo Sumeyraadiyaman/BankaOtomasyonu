@@ -50,4 +50,16 @@ public partial class AnaForm : RibbonForm
         using var form = new SubeForm();
         form.ShowDialog(this);
     }
+
+    private void btnPersoneller_ItemClick(object sender, DevExpress.XtraBars.ItemClickEventArgs e)
+    {
+        if (!Oturum.YoneticiMi)
+        {
+            XtraMessageBox.Show("Bu ekranı sadece yöneticiler açabilir.", "Yetki Yok", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        using var form = new PersonelForm();
+        form.ShowDialog(this);
+    }
 }

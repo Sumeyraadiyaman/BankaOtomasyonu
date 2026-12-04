@@ -88,6 +88,7 @@
             btnPersoneller.Id = 5;
             btnPersoneller.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnPersoneller.ImageOptions.SvgImage");
             btnPersoneller.Name = "btnPersoneller";
+            btnPersoneller.ItemClick += btnPersoneller_ItemClick;
             // 
             // btnAnaliz
             // 
