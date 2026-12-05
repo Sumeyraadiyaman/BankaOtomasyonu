@@ -76,11 +76,11 @@ public class AnaPencere : KernelForm
         _menu.AllowItemSelection = true;
         _menu.ElementClick += MenuTiklandi;
 
-        var altPanel = new PanelControl { Dock = DockStyle.Bottom, Height = 72, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
+        var altPanel = new PanelControl { Dock = DockStyle.Bottom, Height = 84, BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder };
         var personel = Oturum.AktifPersonel;
         var lblKullanici = new LabelControl
         {
-            Text = personel == null ? "" : $"{personel.AdSoyad}\n{(Oturum.YoneticiMi ? "Yönetici" : "Gişe Görevlisi")} · {personel.Sube.SubeAdi}",
+            Text = personel == null ? "" : $"{personel.AdSoyad}\n{(Oturum.YoneticiMi ? "Yönetici" : "Gişe Görevlisi")}\n{personel.Sube.SubeAdi}",
             Dock = DockStyle.Fill,
             AutoSizeMode = LabelAutoSizeMode.None,
             Padding = new Padding(18, 0, 0, 0)
@@ -190,18 +190,7 @@ public class AnaPencere : KernelForm
     private void AnaSayfayiGoster()
     {
         IcerigiTemizle();
-
-        var hosgeldin = new LabelControl
-        {
-            Text = $"Hoş geldiniz, {Oturum.AktifPersonel?.Ad}",
-            Dock = DockStyle.Fill,
-            AutoSizeMode = LabelAutoSizeMode.None
-        };
-        hosgeldin.Appearance.Font = new Font("Segoe UI Light", 26);
-        hosgeldin.Appearance.TextOptions.HAlignment = HorzAlignment.Center;
-        hosgeldin.Appearance.TextOptions.VAlignment = VertAlignment.Center;
-
-        _icerik.Controls.Add(hosgeldin);
+        _icerik.Controls.Add(new AnaSayfaKontrolu());
         _sayfaBasligi.Text = "Ana Sayfa";
         _menu.SelectedElement = _anaSayfaOgesi;
     }
