@@ -52,6 +52,7 @@ public partial class HesapForm : KernelForm
         gridView.OptionsView.ShowAutoFilterRow = true;
         gridView.FocusedRowChanged += (s, e) => SecimiAl();
         gridView.RowClick += (s, e) => SecimiAl();
+        Gorunum.TabloAyarla(gridView);
 
         // Sağ: yeni hesap paneli
         var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 380 };
@@ -88,6 +89,8 @@ public partial class HesapForm : KernelForm
         btnHesapAc.Text = "Yeni Hesap Aç";
         btnDurum.Text = "Seçili Hesabı Kapat / Aç";
         btnSil.Text = "Seçili Hesabı Sil";
+        Gorunum.BirincilButon(btnHesapAc);
+        Gorunum.TehlikeButon(btnSil);
 
         layout.BeginUpdate();
 
@@ -157,6 +160,7 @@ public partial class HesapForm : KernelForm
         }
 
         gridView.BestFitColumns();
+        Gorunum.PasifleriSoluklastir(gridView);
     }
 
     private void BaslikVer(string sutun, string baslik)

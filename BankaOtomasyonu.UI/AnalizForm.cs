@@ -40,6 +40,7 @@ public partial class AnalizForm : KernelForm
         lkpMusteri.Properties.ValueMember = "Id";
 
         btnAnaliz.Text = "Analiz Et";
+        Gorunum.BirincilButon(btnAnaliz);
         btnAnaliz.Location = new Point(435, 11);
         btnAnaliz.Size = new Size(150, 28);
         btnAnaliz.Click += async (s, e) => await AnalizEtAsync();

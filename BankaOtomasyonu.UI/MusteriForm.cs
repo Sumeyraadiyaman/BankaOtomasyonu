@@ -52,6 +52,7 @@ public partial class MusteriForm : KernelForm
         gridView.OptionsDetail.EnableMasterViewMode = false;
         gridView.FocusedRowChanged += (s, e) => SecimiDoldur();
         gridView.RowClick += (s, e) => SecimiDoldur();
+        Gorunum.TabloAyarla(gridView);
 
         // Sağ: bilgi paneli
         var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 380 };
@@ -63,6 +64,8 @@ public partial class MusteriForm : KernelForm
         btnYeni.Text = "Yeni";
         btnKaydet.Text = "Kaydet";
         btnSil.Text = "Sil";
+        Gorunum.BirincilButon(btnKaydet);
+        Gorunum.TehlikeButon(btnSil);
 
         layout.BeginUpdate();
         layout.Root.AddItem("TC Kimlik No", txtTc);
@@ -103,6 +106,7 @@ public partial class MusteriForm : KernelForm
         BaslikVer("Yas", "Yaş");
 
         gridView.BestFitColumns();
+        Gorunum.PasifleriSoluklastir(gridView);
     }
 
     private void BaslikVer(string sutun, string baslik)

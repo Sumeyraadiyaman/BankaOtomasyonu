@@ -47,6 +47,7 @@ public partial class SubeForm : KernelForm
         gridView.OptionsDetail.EnableMasterViewMode = false;
         gridView.FocusedRowChanged += (s, e) => SecimiDoldur();
         gridView.RowClick += (s, e) => SecimiDoldur();
+        Gorunum.TabloAyarla(gridView);
 
         var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 360 };
         var layout = new LayoutControl { Dock = DockStyle.Fill };
@@ -56,6 +57,8 @@ public partial class SubeForm : KernelForm
         btnYeni.Text = "Yeni";
         btnKaydet.Text = "Kaydet";
         btnSil.Text = "Sil";
+        Gorunum.BirincilButon(btnKaydet);
+        Gorunum.TehlikeButon(btnSil);
 
         layout.BeginUpdate();
         layout.Root.AddItem("Şube Kodu", txtKod);

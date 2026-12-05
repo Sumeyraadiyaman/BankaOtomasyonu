@@ -46,6 +46,7 @@ public partial class IslemForm : KernelForm
         gridView.OptionsBehavior.Editable = false;
         gridView.OptionsView.ShowGroupPanel = false;
         gridView.OptionsView.ShowAutoFilterRow = true;
+        Gorunum.TabloAyarla(gridView);
 
         // Sağ: yeni işlem paneli
         var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 400 };
@@ -79,6 +80,7 @@ public partial class IslemForm : KernelForm
 
         lblBakiye.Text = "-";
         btnIslemYap.Text = "İşlemi Yap";
+        Gorunum.BirincilButon(btnIslemYap);
 
         layout.BeginUpdate();
         layout.Root.AddItem("Hesap", lkpHesap);

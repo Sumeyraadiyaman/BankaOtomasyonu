@@ -51,6 +51,7 @@ public partial class PersonelForm : KernelForm
         gridView.OptionsView.ShowAutoFilterRow = true;
         gridView.FocusedRowChanged += (s, e) => SecimiDoldur();
         gridView.RowClick += (s, e) => SecimiDoldur();
+        Gorunum.TabloAyarla(gridView);
 
         var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 380 };
         var layout = new LayoutControl { Dock = DockStyle.Fill };
@@ -72,6 +73,8 @@ public partial class PersonelForm : KernelForm
         btnYeni.Text = "Yeni";
         btnKaydet.Text = "Kaydet";
         btnSil.Text = "Sil";
+        Gorunum.BirincilButon(btnKaydet);
+        Gorunum.TehlikeButon(btnSil);
 
         layout.BeginUpdate();
         layout.Root.AddItem("Kullanıcı Adı", txtKullanici);
@@ -110,6 +113,7 @@ public partial class PersonelForm : KernelForm
         BaslikVer("AktifMi", "Aktif");
 
         gridView.BestFitColumns();
+        Gorunum.PasifleriSoluklastir(gridView);
     }
 
     private void BaslikVer(string sutun, string baslik)
