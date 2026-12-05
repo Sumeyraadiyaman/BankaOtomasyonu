@@ -18,7 +18,7 @@ namespace BankaOtomasyonu.UI
                 if (giris.ShowDialog() != DialogResult.OK)
                     return;
             }
-            Application.Run(new AnaForm());
+            Application.Run(new AnaPencere());
 
         }
     }
