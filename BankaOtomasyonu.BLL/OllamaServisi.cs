@@ -25,6 +25,7 @@ public class OllamaServisi : IYapayZekaServisi
             model = _model,
             stream = false,
             think = false,
+            keep_alive = "30m",
             messages = new[]
             {
                 new { role = "system", content = sistemTalimati },
