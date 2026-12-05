@@ -23,7 +23,8 @@ public partial class IslemForm : KernelForm
     private readonly TextEdit txtAliciIban = new();
     private readonly TextEdit txtAciklama = new();
     private readonly SimpleButton btnIslemYap = new();
-
+    private readonly SimpleButton btnExcel = new();
+    private readonly SimpleButton btnPdf = new();
     public IslemForm()
     {
         InitializeComponent();
@@ -81,6 +82,10 @@ public partial class IslemForm : KernelForm
         lblBakiye.Text = "-";
         btnIslemYap.Text = "İşlemi Yap";
         Gorunum.BirincilButon(btnIslemYap);
+        btnExcel.Text = "Excel'e Aktar";
+        btnPdf.Text = "PDF'e Aktar";
+        btnExcel.Click += (s, e) => Gorunum.DisariAktar(gridView, "Islemler", "İşlem Dökümü", pdf: false);
+        btnPdf.Click += (s, e) => Gorunum.DisariAktar(gridView, "Islemler", "İşlem Dökümü", pdf: true);
 
         layout.BeginUpdate();
         layout.Root.AddItem("Hesap", lkpHesap);
@@ -90,6 +95,8 @@ public partial class IslemForm : KernelForm
         layout.Root.AddItem("Alıcı IBAN", txtAliciIban);
         layout.Root.AddItem("Açıklama", txtAciklama);
         layout.Root.AddItem("", btnIslemYap).TextVisible = false;
+        layout.Root.AddItem("", btnExcel).TextVisible = false;
+        layout.Root.AddItem("", btnPdf).TextVisible = false;
         layout.Root.AddItem(new EmptySpaceItem());
         layout.EndUpdate();
 

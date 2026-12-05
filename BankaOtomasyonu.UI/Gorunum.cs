@@ -3,6 +3,9 @@ using DevExpress.XtraEditors;
 using DevExpress.XtraGrid;
 using DevExpress.XtraGrid.Views.Base;
 using DevExpress.XtraGrid.Views.Grid;
+using System.Diagnostics;
+using DevExpress.XtraPrinting;
+using DevExpress.XtraPrintingLinks;
 
 namespace BankaOtomasyonu.UI;
 
@@ -64,5 +67,52 @@ public static class Gorunum
             ApplyToRow = true,
             Rule = kosul
         });
+    }
+    // Tabloyu Excel'e ya da PDF'e aktarır (aramayla süzülmüş satırlar dahil)
+    public static void DisariAktar(GridView view, string dosyaAdi, string baslik, bool pdf)
+    {
+        using var dialog = new SaveFileDialog
+        {
+            FileName = $"{dosyaAdi}_{DateTime.Now:yyyyMMdd_HHmm}",
+            Filter = pdf ? "PDF dosyası (*.pdf)|*.pdf" : "Excel dosyası (*.xlsx)|*.xlsx"
+        };
+
+        if (dialog.ShowDialog() != DialogResult.OK)
+            return;
+
+        try
+        {
+            if (pdf)
+            {
+                view.AppearancePrint.Row.Font = new Font("Segoe UI", 8);
+                view.AppearancePrint.HeaderPanel.Font = new Font("Segoe UI Semibold", 8);
+                view.AppearancePrint.Row.TextOptions.WordWrap = WordWrap.Wrap;
+                view.OptionsPrint.AutoWidth = true;
+                var link = new PrintableComponentLink(new PrintingSystem())
+                {
+                    Component = view.GridControl,
+                    Landscape = true
+                };
+
+                link.PageHeaderFooter = new PageHeaderFooter(
+                    new PageHeaderArea(new[] { "Kernel Bank", baslik, "[Date Printed]" }, new Font("Segoe UI", 10), BrickAlignment.Center),
+                    new PageFooterArea(new[] { "", "Sayfa [Page #]", "" }, new Font("Segoe UI", 8), BrickAlignment.Center));
+
+                link.CreateDocument();
+                link.ExportToPdf(dialog.FileName);
+            }
+            else
+            {
+                view.ExportToXlsx(dialog.FileName);
+            }
+
+            var cevap = XtraMessageBox.Show("Dosya kaydedildi. Açmak ister misiniz?", "Dışa Aktarma", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+            if (cevap == DialogResult.Yes)
+                Process.Start(new ProcessStartInfo(dialog.FileName) { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            XtraMessageBox.Show($"Dosya kaydedilemedi: {ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
     }
 }

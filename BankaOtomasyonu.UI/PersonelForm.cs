@@ -26,6 +26,8 @@ public partial class PersonelForm : KernelForm
     private readonly SimpleButton btnYeni = new();
     private readonly SimpleButton btnKaydet = new();
     private readonly SimpleButton btnSil = new();
+    private readonly SimpleButton btnExcel = new();
+    private readonly SimpleButton btnPdf = new();
 
     public PersonelForm()
     {
@@ -75,6 +77,10 @@ public partial class PersonelForm : KernelForm
         btnSil.Text = "Sil";
         Gorunum.BirincilButon(btnKaydet);
         Gorunum.TehlikeButon(btnSil);
+        btnExcel.Text = "Excel'e Aktar";
+        btnPdf.Text = "PDF'e Aktar";
+        btnExcel.Click += (s, e) => Gorunum.DisariAktar(gridView, "Personeller", "Personel Listesi", pdf: false);
+        btnPdf.Click += (s, e) => Gorunum.DisariAktar(gridView, "Personeller", "Personel Listesi", pdf: true);
 
         layout.BeginUpdate();
         layout.Root.AddItem("Kullanıcı Adı", txtKullanici);
@@ -87,6 +93,8 @@ public partial class PersonelForm : KernelForm
         layout.Root.AddItem("", btnYeni).TextVisible = false;
         layout.Root.AddItem("", btnKaydet).TextVisible = false;
         layout.Root.AddItem("", btnSil).TextVisible = false;
+        layout.Root.AddItem("", btnExcel).TextVisible = false;
+        layout.Root.AddItem("", btnPdf).TextVisible = false;
         layout.Root.AddItem(new EmptySpaceItem());
         layout.EndUpdate();
 

@@ -25,6 +25,8 @@ public partial class HesapForm : KernelForm
     private readonly SimpleButton btnHesapAc = new();
     private readonly SimpleButton btnDurum = new();
     private readonly SimpleButton btnSil = new();
+    private readonly SimpleButton btnExcel = new();
+    private readonly SimpleButton btnPdf = new();
     private readonly LabelControl lblSecili = new();
 
     public HesapForm()
@@ -91,6 +93,10 @@ public partial class HesapForm : KernelForm
         btnSil.Text = "Seçili Hesabı Sil";
         Gorunum.BirincilButon(btnHesapAc);
         Gorunum.TehlikeButon(btnSil);
+        btnExcel.Text = "Excel'e Aktar";
+        btnPdf.Text = "PDF'e Aktar";
+        btnExcel.Click += (s, e) => Gorunum.DisariAktar(gridView, "Hesaplar", "Hesap Listesi", pdf: false);
+        btnPdf.Click += (s, e) => Gorunum.DisariAktar(gridView, "Hesaplar", "Hesap Listesi", pdf: true);
 
         layout.BeginUpdate();
 
@@ -110,6 +116,8 @@ public partial class HesapForm : KernelForm
         grpSecili.AddItem("", btnDurum).TextVisible = false;
         grpSecili.AddItem("", btnSil).TextVisible = false;
 
+        layout.Root.AddItem("", btnExcel).TextVisible = false;
+        layout.Root.AddItem("", btnPdf).TextVisible = false;
         layout.Root.AddItem(new EmptySpaceItem());
         layout.EndUpdate();
 
