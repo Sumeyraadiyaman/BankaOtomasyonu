@@ -141,6 +141,10 @@ namespace BankaOtomasyonu.DAL.Migrations
                     b.Property<bool>("AktifMi")
                         .HasColumnType("bit");
 
+                    b.Property<decimal>("AylikGelir")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<DateOnly>("DogumTarihi")
                         .HasColumnType("date");
 
@@ -260,6 +264,127 @@ namespace BankaOtomasyonu.DAL.Migrations
                         .IsUnique();
 
                     b.ToTable("Subeler");
+                });
+
+            modelBuilder.Entity("BankaOtomasyonu.Entities.Urun", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Aciklama")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<string>("Ad")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<bool>("AktifMi")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Kategori")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<decimal>("MinimumAylikGelir")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("MinimumToplamBakiye")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("MinimumYas")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Urunler");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Aciklama = "Günlük harcamalar için aidatsız kredi kartı.",
+                            Ad = "Kernel Classic Kart",
+                            AktifMi = true,
+                            Kategori = "KrediKarti",
+                            MinimumAylikGelir = 10000m,
+                            MinimumToplamBakiye = 0m,
+                            MinimumYas = 18
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Aciklama = "Yüksek limit ve market/akaryakıtta puan kazancı.",
+                            Ad = "Kernel Gold Kart",
+                            AktifMi = true,
+                            Kategori = "KrediKarti",
+                            MinimumAylikGelir = 25000m,
+                            MinimumToplamBakiye = 0m,
+                            MinimumYas = 21
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Aciklama = "Havalimanı salonu, seyahat sigortası ve en yüksek limit.",
+                            Ad = "Kernel Platinum Kart",
+                            AktifMi = true,
+                            Kategori = "KrediKarti",
+                            MinimumAylikGelir = 50000m,
+                            MinimumToplamBakiye = 50000m,
+                            MinimumYas = 25
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Aciklama = "12-36 ay vadeli, sabit faizli ihtiyaç kredisi.",
+                            Ad = "İhtiyaç Kredisi",
+                            AktifMi = true,
+                            Kategori = "Kredi",
+                            MinimumAylikGelir = 20000m,
+                            MinimumToplamBakiye = 0m,
+                            MinimumYas = 21
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Aciklama = "120 aya kadar vade, peşinat birikimi olan müşteriler için.",
+                            Ad = "Konut Kredisi",
+                            AktifMi = true,
+                            Kategori = "Kredi",
+                            MinimumAylikGelir = 60000m,
+                            MinimumToplamBakiye = 100000m,
+                            MinimumYas = 25
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Aciklama = "Atıl bakiyeyi faizle değerlendiren vadeli hesap.",
+                            Ad = "Kernel Vadeli Mevduat",
+                            AktifMi = true,
+                            Kategori = "Mevduat",
+                            MinimumAylikGelir = 0m,
+                            MinimumToplamBakiye = 10000m,
+                            MinimumYas = 18
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Aciklama = "USD/EUR ile birikim yaparak kur riskine karşı koruma.",
+                            Ad = "Döviz Hesabı",
+                            AktifMi = true,
+                            Kategori = "Doviz",
+                            MinimumAylikGelir = 0m,
+                            MinimumToplamBakiye = 25000m,
+                            MinimumYas = 18
+                        });
                 });
 
             modelBuilder.Entity("BankaOtomasyonu.Entities.VadeliHesap", b =>

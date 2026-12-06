@@ -24,6 +24,19 @@ public class Musteri
     public string Telefon { get; set; } = string.Empty;
     public string? Eposta { get; set; }
     public string? Adres { get; set; }
+    private decimal _aylikGelir;
+
+    public decimal AylikGelir
+    {
+        get { return _aylikGelir; }
+        set
+        {
+            if (value < 0)
+                throw new ArgumentException("Aylık gelir negatif olamaz.");
+
+            _aylikGelir = value;
+        }
+    }
     public DateTime KayitTarihi { get; set; } = DateTime.Now;
     public bool AktifMi { get; set; } = true;
     public List<Hesap> Hesaplar { get; set; } = new();

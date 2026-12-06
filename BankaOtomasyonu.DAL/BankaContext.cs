@@ -10,6 +10,7 @@ public class BankaContext : DbContext
     public DbSet<Hesap> Hesaplar { get; set; } = null!;
     public DbSet<Islem> Islemler { get; set; } = null!;
     public DbSet<Personel> Personeller { get; set; } = null!;
+    public DbSet<Urun> Urunler { get; set; } = null!;
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -47,6 +48,7 @@ public class BankaContext : DbContext
             e.Property(m => m.Telefon).HasMaxLength(15);
             e.Property(m => m.Eposta).HasMaxLength(100);
             e.Property(m => m.Adres).HasMaxLength(250);
+            e.Property(m => m.AylikGelir).HasPrecision(18, 2);
         });
 
         // ---------- Personeller ----------
@@ -113,6 +115,26 @@ public class BankaContext : DbContext
              .WithMany()
              .HasForeignKey(i => i.PersonelId)
              .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        // ---------- Urunler ----------
+        modelBuilder.Entity<Urun>(e =>
+        {
+            e.Property(u => u.Ad).HasMaxLength(100);
+            e.Property(u => u.Kategori).HasConversion<string>().HasMaxLength(20);
+            e.Property(u => u.Aciklama).HasMaxLength(250);
+            e.Property(u => u.MinimumAylikGelir).HasPrecision(18, 2);
+            e.Property(u => u.MinimumToplamBakiye).HasPrecision(18, 2);
+
+            e.HasData(
+                new Urun { Id = 1, Ad = "Kernel Classic Kart", Kategori = UrunKategorisi.KrediKarti, Aciklama = "Günlük harcamalar için aidatsız kredi kartı.", MinimumYas = 18, MinimumAylikGelir = 10000, MinimumToplamBakiye = 0 },
+                new Urun { Id = 2, Ad = "Kernel Gold Kart", Kategori = UrunKategorisi.KrediKarti, Aciklama = "Yüksek limit ve market/akaryakıtta puan kazancı.", MinimumYas = 21, MinimumAylikGelir = 25000, MinimumToplamBakiye = 0 },
+                new Urun { Id = 3, Ad = "Kernel Platinum Kart", Kategori = UrunKategorisi.KrediKarti, Aciklama = "Havalimanı salonu, seyahat sigortası ve en yüksek limit.", MinimumYas = 25, MinimumAylikGelir = 50000, MinimumToplamBakiye = 50000 },
+                new Urun { Id = 4, Ad = "İhtiyaç Kredisi", Kategori = UrunKategorisi.Kredi, Aciklama = "12-36 ay vadeli, sabit faizli ihtiyaç kredisi.", MinimumYas = 21, MinimumAylikGelir = 20000, MinimumToplamBakiye = 0 },
+                new Urun { Id = 5, Ad = "Konut Kredisi", Kategori = UrunKategorisi.Kredi, Aciklama = "120 aya kadar vade, peşinat birikimi olan müşteriler için.", MinimumYas = 25, MinimumAylikGelir = 60000, MinimumToplamBakiye = 100000 },
+                new Urun { Id = 6, Ad = "Kernel Vadeli Mevduat", Kategori = UrunKategorisi.Mevduat, Aciklama = "Atıl bakiyeyi faizle değerlendiren vadeli hesap.", MinimumYas = 18, MinimumAylikGelir = 0, MinimumToplamBakiye = 10000 },
+                new Urun { Id = 7, Ad = "Döviz Hesabı", Kategori = UrunKategorisi.Doviz, Aciklama = "USD/EUR ile birikim yaparak kur riskine karşı koruma.", MinimumYas = 18, MinimumAylikGelir = 0, MinimumToplamBakiye = 25000 }
+            );
         });
     }
 }
