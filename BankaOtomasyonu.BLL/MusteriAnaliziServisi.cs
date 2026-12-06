@@ -8,6 +8,7 @@ namespace BankaOtomasyonu.BLL;
 public class MusteriAnaliziServisi
 {
     private readonly IYapayZekaServisi _yapayZeka;
+    private readonly UrunOneriServisi _urunOneri = new();
 
     public MusteriAnaliziServisi(IYapayZekaServisi yapayZeka)
     {
@@ -24,7 +25,8 @@ public class MusteriAnaliziServisi
         - Markdown, yıldız işareti veya emoji kullanma.
         - Tarihleri, verilen "Bugünün tarihi" bilgisine göre yorumla.
         - Bakiyeleri ve tutarları yorumunda somut olarak kullan.
-        - Öneri somut olsun ve bir banka ürünüyle ilişkilendirilsin (örneğin vadeli hesap, düzenli ödeme talimatı, birikim hesabı).
+        - Öneri bölümünde yalnızca "şartlarını sağladığı ürünler" listesindeki ürünlerden en uygun bir veya ikisini öner. Listede olmayan bir ürünü asla önerme.
+        - Liste boşsa ürün önerme, hesap kullanımıyla ilgili somut bir tavsiye ver.
         - Cevabın tam olarak şu üç başlıktan oluşsun, her başlığın altında en fazla 2 cümle olsun:
         Genel Durum:
         Dikkat Çeken Noktalar:
@@ -57,6 +59,7 @@ public class MusteriAnaliziServisi
         var sb = new StringBuilder();
         sb.AppendLine($"Bugünün tarihi: {DateTime.Today:dd.MM.yyyy}");
         sb.AppendLine($"Müşteri: {musteri.AdSoyad}, Yaş: {musteri.Yas}, Müşteri olma tarihi: {musteri.KayitTarihi:dd.MM.yyyy}, Durum: {(musteri.AktifMi ? "Aktif" : "Pasif")}");
+        sb.AppendLine($"Aylık gelir: {musteri.AylikGelir:N2} TRY");
         sb.AppendLine();
 
         sb.AppendLine("Hesaplar:");
@@ -92,7 +95,15 @@ public class MusteriAnaliziServisi
             string aciklama = string.IsNullOrEmpty(i.Aciklama) ? "" : $", açıklama: {i.Aciklama}";
             sb.AppendLine($"- {i.IslemTarihi:dd.MM.yyyy}: {tur}, {i.Tutar:N2} {birim}{aciklama}");
         }
+        sb.AppendLine();
+        sb.AppendLine("Kural motoruna göre müşterinin şartlarını sağladığı ürünler:");
 
+        List<Urun> uygunUrunler = _urunOneri.UygunUrunleriGetir(musteriId);
+        if (uygunUrunler.Count == 0)
+            sb.AppendLine("- Şartları sağlanan ürün yok.");
+
+        foreach (Urun u in uygunUrunler)
+            sb.AppendLine($"- {u.Ad}: {u.Aciklama}");
         return sb.ToString();
     }
 }
