@@ -20,6 +20,7 @@ public partial class MusteriForm : KernelForm
     private readonly DateEdit dtDogum = new();
     private readonly TextEdit txtTelefon = new();
     private readonly TextEdit txtEposta = new();
+    private readonly SpinEdit spnGelir = new();
     private readonly MemoEdit txtAdres = new();
     private readonly CheckEdit chkAktif = new();
     private readonly SimpleButton btnYeni = new();
@@ -62,6 +63,12 @@ public partial class MusteriForm : KernelForm
         sagPanel.Controls.Add(layout);
 
         txtTc.Properties.MaxLength = 11;
+        spnGelir.Properties.IsFloatValue = true;
+        spnGelir.Properties.MinValue = 0;
+        spnGelir.Properties.MaxValue = 10_000_000;
+        spnGelir.Properties.Increment = 1000;
+        spnGelir.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+        spnGelir.Properties.DisplayFormat.FormatString = "N2";
         chkAktif.Text = "Aktif müşteri";
         btnYeni.Text = "Yeni";
         btnKaydet.Text = "Kaydet";
@@ -80,6 +87,7 @@ public partial class MusteriForm : KernelForm
         layout.Root.AddItem("Doğum Tarihi", dtDogum);
         layout.Root.AddItem("Telefon", txtTelefon);
         layout.Root.AddItem("E-posta", txtEposta);
+        layout.Root.AddItem("Aylık Gelir (TL)", spnGelir);
         layout.Root.AddItem("Adres", txtAdres);
         layout.Root.AddItem("", chkAktif).TextVisible = false;
         layout.Root.AddItem("", btnYeni).TextVisible = false;
@@ -112,6 +120,9 @@ public partial class MusteriForm : KernelForm
         BaslikVer("Eposta", "E-posta");
         BaslikVer("AktifMi", "Aktif");
         BaslikVer("Yas", "Yaş");
+        BaslikVer("AylikGelir", "Aylık Gelir");
+        if (gridView.Columns["AylikGelir"] != null)
+            gridView.Columns["AylikGelir"].DisplayFormat.FormatString = "N2";
 
         gridView.BestFitColumns();
         Gorunum.PasifleriSoluklastir(gridView);
@@ -136,6 +147,7 @@ public partial class MusteriForm : KernelForm
         dtDogum.DateTime = m.DogumTarihi.ToDateTime(TimeOnly.MinValue);
         txtTelefon.Text = m.Telefon;
         txtEposta.Text = m.Eposta;
+        spnGelir.Value = m.AylikGelir;
         txtAdres.Text = m.Adres;
         chkAktif.Checked = m.AktifMi;
     }
@@ -146,6 +158,7 @@ public partial class MusteriForm : KernelForm
         _secili = null;
         txtTc.Text = txtAd.Text = txtSoyad.Text = txtTelefon.Text = txtEposta.Text = txtAdres.Text = "";
         dtDogum.EditValue = null;
+        spnGelir.Value = 0;
         chkAktif.Checked = true;
         txtTc.Focus();
     }
@@ -168,6 +181,7 @@ public partial class MusteriForm : KernelForm
                 DogumTarihi = DateOnly.FromDateTime(dtDogum.DateTime),
                 Telefon = txtTelefon.Text.Trim(),
                 Eposta = string.IsNullOrWhiteSpace(txtEposta.Text) ? null : txtEposta.Text.Trim(),
+                AylikGelir = spnGelir.Value,
                 Adres = string.IsNullOrWhiteSpace(txtAdres.Text) ? null : txtAdres.Text.Trim(),
                 AktifMi = chkAktif.Checked
             };
