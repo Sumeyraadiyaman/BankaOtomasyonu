@@ -108,11 +108,11 @@ static void DemoVerileriEkle()
     string Iban(int no) => $"TR{no:D24}";
 
     // ---------- Müşteriler ----------
-    var zeynep = new Musteri { TcKimlikNo = "34567890124", Ad = "Zeynep", Soyad = "Demir", DogumTarihi = new DateOnly(1995, 4, 12), Telefon = "05321234567", Eposta = "zeynep.demir@ornek.com", KayitTarihi = baslangic };
-    var aliCan = new Musteri { TcKimlikNo = "45678901236", Ad = "Ali Can", Soyad = "Öztürk", DogumTarihi = new DateOnly(1988, 9, 3), Telefon = "05339876543", KayitTarihi = baslangic };
-    var elif = new Musteri { TcKimlikNo = "56789012348", Ad = "Elif", Soyad = "Şahin", DogumTarihi = new DateOnly(2003, 1, 22), Telefon = "05051112233", Eposta = "elif.sahin@ornek.com", KayitTarihi = baslangic };
-    var hasan = new Musteri { TcKimlikNo = "67890123450", Ad = "Hasan", Soyad = "Yıldız", DogumTarihi = new DateOnly(1965, 11, 30), Telefon = "05423334455", Adres = "Çaydaçıra Mah. Elazığ", KayitTarihi = baslangic };
-    var fatma = new Musteri { TcKimlikNo = "78901234562", Ad = "Fatma", Soyad = "Arslan", DogumTarihi = new DateOnly(1979, 6, 18), Telefon = "05445556677", KayitTarihi = baslangic };
+    var zeynep = new Musteri { TcKimlikNo = "34567890124", Ad = "Zeynep", Soyad = "Demir", DogumTarihi = new DateOnly(1995, 4, 12), Telefon = "05321234567", Eposta = "zeynep.demir@ornek.com", KayitTarihi = baslangic, AylikGelir = 30000 };
+    var aliCan = new Musteri { TcKimlikNo = "45678901236", Ad = "Ali Can", Soyad = "Öztürk", DogumTarihi = new DateOnly(1988, 9, 3), Telefon = "05339876543", KayitTarihi = baslangic, AylikGelir = 55000 };
+    var elif = new Musteri { TcKimlikNo = "56789012348", Ad = "Elif", Soyad = "Şahin", DogumTarihi = new DateOnly(2003, 1, 22), Telefon = "05051112233", Eposta = "elif.sahin@ornek.com", KayitTarihi = baslangic, AylikGelir = 15000 };
+    var hasan = new Musteri { TcKimlikNo = "67890123450", Ad = "Hasan", Soyad = "Yıldız", DogumTarihi = new DateOnly(1965, 11, 30), Telefon = "05423334455", Adres = "Çaydaçıra Mah. Elazığ", KayitTarihi = baslangic, AylikGelir = 85000 };
+    var fatma = new Musteri { TcKimlikNo = "78901234562", Ad = "Fatma", Soyad = "Arslan", DogumTarihi = new DateOnly(1979, 6, 18), Telefon = "05445556677", KayitTarihi = baslangic, AylikGelir = 40000 };
 
     // ---------- Hesaplar ----------
     var zeynepVadesiz = new VadesizHesap { Iban = Iban(10), Musteri = zeynep, Sube = merkez, AcilisTarihi = baslangic };
