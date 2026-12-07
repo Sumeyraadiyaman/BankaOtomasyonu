@@ -64,8 +64,6 @@ public partial class MusteriForm : KernelForm
 
         txtTc.Properties.MaxLength = 11;
         spnGelir.Properties.IsFloatValue = true;
-        spnGelir.Properties.MinValue = 0;
-        spnGelir.Properties.MaxValue = 10_000_000;
         spnGelir.Properties.Increment = 1000;
         spnGelir.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
         spnGelir.Properties.DisplayFormat.FormatString = "N2";
