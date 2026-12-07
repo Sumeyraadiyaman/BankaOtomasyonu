@@ -35,6 +35,8 @@ public class UrunOneriServisi
             .Where(u => toplamBakiye >= u.MinimumToplamBakiye)
             .Where(u => !(u.Kategori == UrunKategorisi.Mevduat && vadelisiVar))
             .Where(u => !(u.Kategori == UrunKategorisi.Doviz && dovizHesabiVar))
+            .GroupBy(u => u.Kategori)
+            .Select(g => g.OrderByDescending(u => u.MinimumAylikGelir).First())
             .ToList();
     }
 }

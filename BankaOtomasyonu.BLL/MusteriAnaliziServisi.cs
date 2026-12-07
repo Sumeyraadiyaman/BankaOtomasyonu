@@ -25,9 +25,9 @@ public class MusteriAnaliziServisi
         - Markdown, yıldız işareti veya emoji kullanma.
         - Tarihleri, verilen "Bugünün tarihi" bilgisine göre yorumla.
         - Bakiyeleri ve tutarları yorumunda somut olarak kullan.
-        - Öneri bölümünde yalnızca "şartlarını sağladığı ürünler" listesindeki ürünlerden en uygun bir veya ikisini öner. Listede olmayan bir ürünü asla önerme.
+        - Öneri bölümünde "şartlarını sağladığı ürünler" listesindeki her ürün için, müşterinin verilerine dayanan bir cümle yaz. Listede olmayan bir ürünü asla önerme.
         - Liste boşsa ürün önerme, hesap kullanımıyla ilgili somut bir tavsiye ver.
-        - Cevabın tam olarak şu üç başlıktan oluşsun, her başlığın altında en fazla 2 cümle olsun:
+        - Cevabın tam olarak şu üç başlıktan oluşsun, her başlığın altında en fazla 2 cümle olsun (Öneri başlığı hariç):
         Genel Durum:
         Dikkat Çeken Noktalar:
         Öneri:
