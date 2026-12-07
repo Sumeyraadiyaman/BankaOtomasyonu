@@ -57,7 +57,7 @@ public partial class HesapForm : KernelForm
         Gorunum.TabloAyarla(gridView);
 
         // Sağ: yeni hesap paneli
-        var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 380 };
+        var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 420 };
         var layout = new LayoutControl { Dock = DockStyle.Fill };
         sagPanel.Controls.Add(layout);
 
@@ -87,6 +87,8 @@ public partial class HesapForm : KernelForm
         spnFaiz.Properties.Increment = 0.5m;
 
         dtVade.DateTime = DateTime.Today.AddMonths(3);
+        lblSecili.AutoSizeMode = LabelAutoSizeMode.Vertical;
+        lblSecili.Text = "Listeden bir hesap seçin";
 
         btnHesapAc.Text = "Yeni Hesap Aç";
         btnDurum.Text = "Seçili Hesabı Kapat / Aç";
@@ -112,7 +114,7 @@ public partial class HesapForm : KernelForm
 
         var grpSecili = layout.Root.AddGroup();
         grpSecili.Text = "Listede Seçili Hesap";
-        grpSecili.AddItem("Hesap", lblSecili);
+        grpSecili.AddItem("", lblSecili).TextVisible = false;
         grpSecili.AddItem("", btnDurum).TextVisible = false;
         grpSecili.AddItem("", btnSil).TextVisible = false;
 
@@ -181,9 +183,23 @@ public partial class HesapForm : KernelForm
     {
         var satir = gridView.GetFocusedRow() as HesapListeSatiri;
         _seciliId = satir?.Id;
-        lblSecili.Text = satir == null
-            ? "Listeden bir hesap seçin"
-                        : $"{satir.Musteri} - {satir.HesapTuru} ({satir.Bakiye:N2} {satir.ParaBirimi})";
+
+        if (satir == null)
+        {
+            lblSecili.Text = "Listeden bir hesap seçin";
+            return;
+        }
+
+        string bilgi = $"{satir.Musteri}\n"
+                     + $"{satir.HesapTuru} hesap · {satir.ParaBirimi}\n"
+                     + $"IBAN: {satir.Iban}\n"
+                     + $"Bakiye: {satir.Bakiye:N2} {satir.ParaBirimi}\n"
+                     + $"Durum: {(satir.AktifMi ? "Açık" : "Kapalı")}";
+
+        if (satir.FaizOrani is decimal faiz)
+            bilgi += $"\nFaiz: %{faiz:N2} · Vade: {satir.VadeBitisTarihi:dd.MM.yyyy}";
+
+        lblSecili.Text = bilgi;
     }
 
     // ---------- Butonlar ----------
@@ -205,6 +221,7 @@ public partial class HesapForm : KernelForm
 
             XtraMessageBox.Show($"Hesap açıldı.\nIBAN: {iban}", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Listele();
+            YeniHesapFormunuTemizle();
         }
         catch (Exception ex)
         {
@@ -253,5 +270,14 @@ public partial class HesapForm : KernelForm
         {
             XtraMessageBox.Show(ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+    }
+    private void YeniHesapFormunuTemizle()
+    {
+        lkpMusteri.EditValue = null;
+        cmbParaBirimi.SelectedItem = ParaBirimi.TRY;
+        rdTur.EditValue = false;
+        spnFaiz.Value = 0;
+        dtVade.DateTime = DateTime.Today.AddMonths(3);
+        VadeliAlanlariniAyarla();
     }
 }
