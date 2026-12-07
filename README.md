@@ -1,4 +1,6 @@
-# 🏦 Banka Otomasyonu
+# 🏦 Kernel Bank — Banka Otomasyonu
+
+> *Çekirdekten güvenli.*
 
 Banka personelinin (gişe görevlisi ve yönetici) kullandığı, **müşteri, hesap ve para işlemlerini** yöneten bir masaüstü uygulaması.
 Fırat Üniversitesi Yazılım Mühendisliği **Nesne Tabanlı Programlama** dersi dönem projesi olarak geliştirilmiştir.
@@ -7,15 +9,18 @@ Fırat Üniversitesi Yazılım Mühendisliği **Nesne Tabanlı Programlama** der
 
 ## ✨ Özellikler
 
-- **Personel girişi:** Kullanıcı adı ve şifre ile giriş, 3 hatalı denemede kilitlenme. Şifreler PBKDF2 + tuz ile hash'lenerek saklanır.
-- **Rol tabanlı yetkilendirme:** Şube ve personel ekranlarını yalnızca **Yönetici** rolü açabilir.
-- **Müşteri yönetimi:** Ekleme, listeleme, güncelleme, silme. TC kimlik no, yaş (18+) ve zorunlu alan kontrolleri.
+- **Personel girişi:** Kullanıcı adı ve şifre ile giriş, şifreyi göster/gizle, 3 hatalı denemede kilitlenme. Şifreler PBKDF2 + tuz ile hash'lenerek saklanır.
+- **Rol tabanlı yetkilendirme:** Şube ve personel ekranlarını yalnızca **Yönetici** rolü görebilir.
+- **Ana sayfa paneli:** Aktif müşteri, toplam TL mevduat, aktif hesap ve günlük işlem sayısı kartları; son 6 ayın işlem hacmi grafiği; son işlemler listesi.
+- **Müşteri yönetimi:** Ekleme, listeleme, güncelleme, silme. TC kimlik no, yaş (18+), aylık gelir ve zorunlu alan kontrolleri.
 - **Hesap yönetimi:** Vadesiz ve vadeli hesap açma, otomatik IBAN üretimi, TRY / USD / EUR para birimleri, hesap kapatma.
-- **Para işlemleri:** Para yatırma, para çekme ve IBAN ile havale. Yetersiz bakiye, vade ve para birimi kuralları.
+- **Para işlemleri:** Para yatırma, para çekme ve banka içi havale (alıcı hesap aranabilir listeden seçilir). Yetersiz bakiye, vade ve para birimi kuralları.
 - **İşlem geçmişi:** Tüm hareketlerin tarih, tutar, hesap, karşı hesap ve işlemi yapan personel bilgisiyle listesi.
 - **Şube ve personel yönetimi**
-- **🤖 Yapay zeka ile müşteri analizi:** Müşterinin hesap ve işlem verileri yerel bir dil modeline gönderilir. Model; genel durum, dikkat çeken noktalar ve ürün önerisi içeren bir değerlendirme yazar.
-- **Yumuşak silme:** İşlem geçmişi olan müşteri, hesap ve personel silinmez, pasife alınır. Böylece geçmiş kayıtlar asla kaybolmaz.
+- **🛍️ Ürün kataloğu ve kural tabanlı ürün önerisi:** Kredi kartları, krediler, vadeli mevduat ve döviz hesabı bir katalogda tutulur. Her ürünün yaş, gelir ve bakiye şartları vardır. Müşterinin hangi ürünlere uygun olduğuna **kod karar verir**; böylece her karar açıklanabilir ve tekrarlanabilir.
+- **🤖 Yapay zeka ile müşteri analizi:** Müşterinin hesap, işlem ve uygun ürün bilgileri yerel bir dil modeline gönderilir. Model; genel durum, dikkat çeken noktalar ve öneri içeren bir değerlendirme yazar. Model **yalnızca kural motorunun uygun bulduğu ürünleri** önerebilir, ürün uyduramaz.
+- **📤 Dışa aktarma:** Müşteri, hesap, işlem ve personel listeleri Excel (.xlsx) ve PDF olarak kaydedilebilir.
+- **Yumuşak silme:** İşlem geçmişi olan müşteri, hesap ve personel silinmez, pasife alınır. Pasif kayıtlar listede soluk görünür.
 
 ## 🛠️ Kullanılan Teknolojiler
 
@@ -23,7 +28,7 @@ Fırat Üniversitesi Yazılım Mühendisliği **Nesne Tabanlı Programlama** der
 |---|---|
 | Dil ve platform | C# · .NET 10 · Windows Forms |
 | Geliştirme ortamı | Visual Studio 2026 |
-| Arayüz | DevExpress WinForms 26.1 (Ribbon, GridControl, LookUpEdit, LayoutControl) |
+| Arayüz | DevExpress WinForms 26.1 (AccordionControl, GridControl, ChartControl, LayoutControl, LookUpEdit) · WXI teması · Fluent UI ikonları |
 | Veritabanı | SQL Server LocalDB |
 | Veri erişimi | Entity Framework Core 10 (Code First, Migrations) |
 | Yapay zeka | Ollama + `gemma4:e4b` modeli (yerel çalışır) |
@@ -34,17 +39,18 @@ Fırat Üniversitesi Yazılım Mühendisliği **Nesne Tabanlı Programlama** der
 Uygulama **katmanlı mimari** ile geliştirilmiştir. Her katman yalnızca altındaki katmanı tanır.
 
 ```
-BankaOtomasyonu.UI         →  DevExpress ekranları (Giriş, Ana Form, Müşteri, Hesap, İşlem, Şube, Personel, Analiz)
-BankaOtomasyonu.BLL        →  İş kuralları ve servisler (IslemServisi, MusteriServisi, OllamaServisi ...)
+BankaOtomasyonu.UI         →  DevExpress ekranları (Giriş, Ana Pencere, Ana Sayfa, Müşteri, Hesap, İşlem, Şube, Personel, Analiz)
+BankaOtomasyonu.BLL        →  İş kuralları ve servisler (IslemServisi, UrunOneriServisi, MusteriAnaliziServisi, OllamaServisi ...)
 BankaOtomasyonu.DAL        →  Veri erişimi (BankaContext, IRepository<T>, Repository<T>, Migrations)
-BankaOtomasyonu.Entities   →  Varlık sınıfları (Musteri, Hesap, VadeliHesap, Islem, Personel, Sube ...)
+BankaOtomasyonu.Entities   →  Varlık sınıfları (Musteri, Hesap, VadeliHesap, Islem, Personel, Sube, Urun ...)
 BankaOtomasyonu.KonsolTest →  İş mantığı testleri, örnek veri ve yönetici komutları
 ```
 
 ## 🗄️ Veritabanı
 
-5 tablo ve aralarındaki ilişkiler: **Subeler, Musteriler, Hesaplar, Islemler, Personeller**.
+6 tablo ve aralarındaki ilişkiler: **Subeler, Musteriler, Hesaplar, Islemler, Personeller, Urunler**.
 Vadesiz ve vadeli hesaplar tek tabloda tutulur ve `HesapTuru` sütunuyla ayrılır.
+Ürün kataloğu migration ile hazır verilerle birlikte oluşturulur.
 
 ER şeması ve tasarım kararları: [docs/veritabani-tasarimi.md](docs/veritabani-tasarimi.md)
 
@@ -52,14 +58,17 @@ ER şeması ve tasarım kararları: [docs/veritabani-tasarimi.md](docs/veritaban
 
 | Kavram | Nerede |
 |---|---|
-| Kapsülleme | `Musteri.TcKimlikNo`, `Sube.SubeKodu`, `Islem.Tutar` doğrulamalı özellikler; `Hesap.Bakiye` yalnızca `ParaYatir` / `ParaCek` ile değişir |
+| Kapsülleme | `Musteri.TcKimlikNo`, `Musteri.AylikGelir`, `Sube.SubeKodu`, `Islem.Tutar` doğrulamalı özellikler; `Hesap.Bakiye` yalnızca `ParaYatir` / `ParaCek` ile değişir |
 | Soyut sınıf | `Hesap` (abstract) |
-| Kalıtım | `VadesizHesap : Hesap`, `VadeliHesap : Hesap`, `BankaContext : DbContext`, formlar `: XtraForm` |
-| Çok biçimlilik | `VadeliHesap.ParaCek` metodu `override` edilir (vade dolmadan para çekilemez) |
+| Kalıtım | `VadesizHesap : Hesap`, `VadeliHesap : Hesap`, `BankaContext : DbContext`, `KernelForm : XtraForm`, tüm ekranlar `: KernelForm` |
+| Çok biçimlilik | `VadeliHesap.ParaCek` metodu `override` edilir (vade dolmadan para çekilemez); `h is VadeliHesap` tür kontrolü |
 | Interface | `IRepository<T>`, `IYapayZekaServisi` |
+| Bağımlılık enjeksiyonu | `MusteriAnaliziServisi` yapay zeka servisini `IYapayZekaServisi` olarak dışarıdan alır |
+| Kompozisyon | `MusteriAnaliziServisi`, `UrunOneriServisi`'ni kullanır |
 | Generic | `IRepository<T>`, `Repository<T>` |
+| Statik sınıf | `Oturum`, `SifreHasher`, `Gorunum` |
 | Koleksiyonlar | `List<T>`, LINQ sorguları |
-| Enum | `Rol`, `ParaBirimi`, `IslemTuru` |
+| Enum | `Rol`, `ParaBirimi`, `IslemTuru`, `UrunKategorisi` |
 | İstisna yönetimi | Servislerde ve ekranlarda `try / catch`, kullanıcıya anlaşılır hata mesajları |
 
 ## 🚀 Kurulum ve Çalıştırma
@@ -95,17 +104,18 @@ setx BANKA_DB "Server=(localdb)\MSSQLLocalDB;Database=BankaOtomasyonuDb;Trusted_
 
 ```
 dotnet tool install --global dotnet-ef --version 10.0.*
-dotnet ef database update --project BankaOtomasyonu.DAL --startup-project BankaOtomasyonu.DAL
+dotnet ef database update --project BankaOtomasyonu.DAL
 ```
 
 **4. Örnek verileri ekleyin ve yönetici şifresini belirleyin**
 
 ```
 dotnet run --project BankaOtomasyonu.KonsolTest
+dotnet run --project BankaOtomasyonu.KonsolTest -- demo-veri
 dotnet run --project BankaOtomasyonu.KonsolTest -- sifre-belirle test <şifreniz>
 ```
 
-İlk komut örnek şube, müşteri, hesap ve `test` kullanıcı adlı bir yönetici oluşturur. İkinci komut bu yöneticinin şifresini belirler. Şifre koda yazılmaz.
+İlk komut örnek şube ve `test` kullanıcı adlı bir yönetici oluşturur. İkinci komut 5 müşteri, 8 hesap ve son 3 aya yayılmış işlemler ekler. Üçüncü komut yöneticinin şifresini belirler. Şifre koda yazılmaz.
 
 **5. Yapay zeka modelini indirin (isteğe bağlı)**
 
@@ -113,7 +123,7 @@ dotnet run --project BankaOtomasyonu.KonsolTest -- sifre-belirle test <şifreniz
 ollama pull gemma4:e4b
 ```
 
-> Yapay zeka analizi sırasında Ollama uygulamasının açık olması gerekir.
+> Yapay zeka analizi sırasında Ollama uygulamasının açık olması gerekir. İlk analiz, model belleğe yüklendiği için daha yavaş olabilir.
 
 **6. Uygulamayı çalıştırın**
 
@@ -127,6 +137,7 @@ Visual Studio'da `BankaOtomasyonu.slnx` dosyasını açın, başlangıç projesi
 
 - Veritabanı bağlantı dizesi repoda yoktur, ortam değişkeninden okunur.
 - Şifreler düz metin olarak saklanmaz; her şifre rastgele bir tuzla PBKDF2 (SHA-256, 100.000 tekrar) kullanılarak hash'lenir.
+- Hatalı girişte kullanıcı adının mı şifrenin mi yanlış olduğu söylenmez.
 - Yapay zeka modeli yerel çalıştığı için müşteri verileri bilgisayardan dışarı çıkmaz. TC kimlik numarası modele gönderilmez.
 
 ## 🤖 Yapay Zeka Kullanımı Beyanı
