@@ -20,7 +20,7 @@ public partial class IslemForm : KernelForm
     private readonly LabelControl lblBakiye = new();
     private readonly RadioGroup rdTur = new();
     private readonly SpinEdit spnTutar = new();
-    private readonly TextEdit txtAliciIban = new();
+    private readonly LookUpEdit lkpAlici = new();
     private readonly TextEdit txtAciklama = new();
     private readonly SimpleButton btnIslemYap = new();
     private readonly SimpleButton btnExcel = new();
@@ -68,7 +68,7 @@ public partial class IslemForm : KernelForm
         rdTur.Properties.Items.Add(new RadioGroupItem(IslemTuru.ParaCekme, "Para Çekme"));
         rdTur.Properties.Items.Add(new RadioGroupItem(IslemTuru.Havale, "Havale"));
         rdTur.EditValue = IslemTuru.ParaYatirma;
-        rdTur.SelectedIndexChanged += (s, e) => txtAliciIban.Enabled = rdTur.EditValue is IslemTuru.Havale;
+        rdTur.SelectedIndexChanged += (s, e) => lkpAlici.Enabled = rdTur.EditValue is IslemTuru.Havale;
 
         spnTutar.Properties.MinValue = 0;
         spnTutar.Properties.MaxValue = 10_000_000;
@@ -76,8 +76,17 @@ public partial class IslemForm : KernelForm
         spnTutar.Properties.DisplayFormat.FormatType = FormatType.Numeric;
         spnTutar.Properties.DisplayFormat.FormatString = "N2";
 
-        txtAliciIban.Enabled = false;
-        txtAliciIban.Properties.MaxLength = 26;
+        lkpAlici.Enabled = false;
+        lkpAlici.Properties.NullText = "Alıcı hesap seçin";
+        lkpAlici.Properties.Columns.Add(new LookUpColumnInfo("Musteri", "Müşteri"));
+        lkpAlici.Properties.Columns.Add(new LookUpColumnInfo("Iban", "IBAN"));
+        lkpAlici.Properties.Columns.Add(new LookUpColumnInfo("ParaBirimi", "Birim"));
+        lkpAlici.Properties.DisplayMember = "Iban";
+        lkpAlici.Properties.ValueMember = "Iban";
+        lkpAlici.Properties.PopupWidth = 650;
+        lkpAlici.Properties.TextEditStyle = TextEditStyles.Standard;
+        lkpAlici.Properties.SearchMode = SearchMode.AutoFilter;
+        lkpAlici.Properties.AutoSearchColumnIndex = 0;
 
         lblBakiye.Text = "-";
         btnIslemYap.Text = "İşlemi Yap";
@@ -92,7 +101,7 @@ public partial class IslemForm : KernelForm
         layout.Root.AddItem("Güncel Bakiye", lblBakiye);
         layout.Root.AddItem("İşlem Türü", rdTur);
         layout.Root.AddItem("Tutar", spnTutar);
-        layout.Root.AddItem("Alıcı IBAN", txtAliciIban);
+        layout.Root.AddItem("Alıcı Hesap", lkpAlici);
         layout.Root.AddItem("Açıklama", txtAciklama);
         layout.Root.AddItem("", btnIslemYap).TextVisible = false;
         layout.Root.AddItem("", btnExcel).TextVisible = false;
@@ -112,6 +121,7 @@ public partial class IslemForm : KernelForm
         object? seciliHesap = lkpHesap.EditValue;
         lkpHesap.Properties.DataSource = _hesapServisi.TumunuGetir().Where(h => h.AktifMi).ToList();
         lkpHesap.EditValue = seciliHesap;
+        lkpAlici.Properties.DataSource = lkpHesap.Properties.DataSource;
         BakiyeyiGoster();
 
         grid.DataSource = _islemServisi.IslemleriGetir();
@@ -170,9 +180,8 @@ public partial class IslemForm : KernelForm
                     break;
 
                 case IslemTuru.Havale:
-                    string aliciIban = txtAliciIban.Text.Replace(" ", "").Trim().ToUpper();
-                    if (aliciIban.Length == 0)
-                        throw new ArgumentException("Alıcı IBAN boş bırakılamaz.");
+                    if (lkpAlici.EditValue is not string aliciIban)
+                        throw new ArgumentException("Lütfen alıcı hesabı seçin.");
 
                     _islemServisi.HavaleYap(hesapId, aliciIban, tutar, Oturum.PersonelId, aciklama);
                     break;
@@ -181,7 +190,7 @@ public partial class IslemForm : KernelForm
             XtraMessageBox.Show("İşlem başarıyla tamamlandı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             spnTutar.Value = 0;
-            txtAliciIban.Text = "";
+            lkpAlici.EditValue = null;
             txtAciklama.Text = "";
             Yenile();
         }
