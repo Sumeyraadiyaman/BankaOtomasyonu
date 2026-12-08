@@ -14,7 +14,7 @@ Fırat Üniversitesi Yazılım Mühendisliği **Nesne Tabanlı Programlama** der
 - **Ana sayfa paneli:** Aktif müşteri, toplam TL mevduat, aktif hesap ve günlük işlem sayısı kartları; son 6 ayın işlem hacmi grafiği; son işlemler listesi.
 - **Müşteri yönetimi:** Ekleme, listeleme, güncelleme, silme. TC kimlik no, yaş (18+), aylık gelir ve zorunlu alan kontrolleri.
 - **Hesap yönetimi:** Vadesiz ve vadeli hesap açma, otomatik IBAN üretimi, TRY / USD / EUR para birimleri, hesap kapatma.
-- **Para işlemleri:** Para yatırma, para çekme ve banka içi havale (alıcı hesap aranabilir listeden seçilir). Yetersiz bakiye, vade ve para birimi kuralları.
+- **Para işlemleri:** Para yatırma, para çekme, banka içi havale (alıcı hesap aranabilir listeden seçilir) ve başka bankaya EFT (mod-97 algoritmasıyla IBAN doğrulama, işlem öncesi masraf onayı). Yetersiz bakiye, vade ve para birimi kuralları.
 - **İşlem geçmişi:** Tüm hareketlerin tarih, tutar, hesap, karşı hesap ve işlemi yapan personel bilgisiyle listesi.
 - **Şube ve personel yönetimi**
 - **🛍️ Ürün kataloğu ve kural tabanlı ürün önerisi:** Kredi kartları, krediler, vadeli mevduat ve döviz hesabı bir katalogda tutulur. Her ürünün yaş, gelir ve bakiye şartları vardır. Müşterinin hangi ürünlere uygun olduğuna **kod karar verir**; böylece her karar açıklanabilir ve tekrarlanabilir.
@@ -66,7 +66,7 @@ ER şeması ve tasarım kararları: [docs/veritabani-tasarimi.md](docs/veritaban
 | Bağımlılık enjeksiyonu | `MusteriAnaliziServisi` yapay zeka servisini `IYapayZekaServisi` olarak dışarıdan alır |
 | Kompozisyon | `MusteriAnaliziServisi`, `UrunOneriServisi`'ni kullanır |
 | Generic | `IRepository<T>`, `Repository<T>` |
-| Statik sınıf | `Oturum`, `SifreHasher`, `Gorunum` |
+| Statik sınıf | `Oturum`, `SifreHasher`, `IbanDogrulayici`, `Gorunum` |
 | Koleksiyonlar | `List<T>`, LINQ sorguları |
 | Enum | `Rol`, `ParaBirimi`, `IslemTuru`, `UrunKategorisi` |
 | İstisna yönetimi | Servislerde ve ekranlarda `try / catch`, kullanıcıya anlaşılır hata mesajları |
