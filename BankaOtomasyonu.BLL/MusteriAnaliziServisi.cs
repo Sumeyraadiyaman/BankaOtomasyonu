@@ -89,6 +89,7 @@ public class MusteriAnaliziServisi
             {
                 IslemTuru.ParaYatirma => "para yatırma",
                 IslemTuru.ParaCekme => "para çekme",
+                IslemTuru.Eft => $"giden EFT (başka bankaya, alıcı: {i.AliciAdSoyad})",
                 _ => gidenMi ? "giden havale" : "gelen havale"
             };
 

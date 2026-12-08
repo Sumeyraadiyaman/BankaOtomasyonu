@@ -4,5 +4,6 @@ public enum IslemTuru
 {
     ParaYatirma,
     ParaCekme,
-    Havale
+    Havale,
+    Eft
 }

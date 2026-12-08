@@ -17,7 +17,7 @@ namespace BankaOtomasyonu.DAL.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -89,6 +89,14 @@ namespace BankaOtomasyonu.DAL.Migrations
                         .HasMaxLength(250)
                         .HasColumnType("nvarchar(250)");
 
+                    b.Property<string>("AliciAdSoyad")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("AliciIban")
+                        .HasMaxLength(26)
+                        .HasColumnType("nvarchar(26)");
+
                     b.Property<int>("HesapId")
                         .HasColumnType("int");
 
@@ -102,6 +110,10 @@ namespace BankaOtomasyonu.DAL.Migrations
 
                     b.Property<int?>("KarsiHesapId")
                         .HasColumnType("int");
+
+                    b.Property<decimal>("Masraf")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("PersonelId")
                         .HasColumnType("int");

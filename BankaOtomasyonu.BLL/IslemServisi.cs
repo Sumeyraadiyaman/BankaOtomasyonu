@@ -75,6 +75,45 @@ public class IslemServisi
 
         Kaydet(db);
     }
+
+    public const decimal EftMasrafi = 5m;
+
+    public void EftYap(int gonderenHesapId, string aliciIban, string aliciAdSoyad, decimal tutar, int personelId, string? aciklama = null)
+    {
+        aliciIban = IbanDogrulayici.Temizle(aliciIban);
+
+        if (string.IsNullOrWhiteSpace(aliciAdSoyad))
+            throw new ArgumentException("Alıcı adı soyadı boş bırakılamaz.");
+
+        using var db = new BankaContext();
+
+        if (db.Hesaplar.Any(h => h.Iban == aliciIban))
+            throw new InvalidOperationException("Bu IBAN bankamıza ait. Lütfen havale kullanın.");
+
+        if (!IbanDogrulayici.GecerliMi(aliciIban))
+            throw new ArgumentException("Alıcı IBAN geçersiz. Lütfen kontrol edin.");
+
+        Hesap gonderen = HesapBul(db, gonderenHesapId);
+
+        if (gonderen.ParaBirimi != ParaBirimi.TRY)
+            throw new InvalidOperationException("EFT sadece TL hesaplardan yapılabilir.");
+
+        gonderen.ParaCek(tutar + EftMasrafi);
+
+        db.Islemler.Add(new Islem
+        {
+            IslemTuru = IslemTuru.Eft,
+            Tutar = tutar,
+            Masraf = EftMasrafi,
+            HesapId = gonderen.Id,
+            AliciIban = aliciIban,
+            AliciAdSoyad = aliciAdSoyad.Trim(),
+            PersonelId = personelId,
+            Aciklama = aciklama
+        });
+
+        Kaydet(db);
+    }
     public List<IslemListeSatiri> IslemleriGetir()
     {
         using var db = new BankaContext();
@@ -93,12 +132,15 @@ public class IslemServisi
                 {
                     IslemTuru.ParaYatirma => "Para Yatırma",
                     IslemTuru.ParaCekme => "Para Çekme",
+                    IslemTuru.Eft => $"EFT (+{i.Masraf:N2} masraf)",
                     _ => "Havale"
                 },
                 Tutar = i.Tutar,
                 ParaBirimi = i.Hesap.ParaBirimi.ToString(),
                 Hesap = $"{i.Hesap.Musteri.AdSoyad} - {i.Hesap.Iban}",
-                KarsiHesap = i.KarsiHesap == null ? "" : $"{i.KarsiHesap.Musteri.AdSoyad} - {i.KarsiHesap.Iban}",
+                KarsiHesap = i.IslemTuru == IslemTuru.Eft
+                    ? $"{i.AliciAdSoyad} - {i.AliciIban} (başka banka)"
+                    : i.KarsiHesap == null ? "" : $"{i.KarsiHesap.Musteri.AdSoyad} - {i.KarsiHesap.Iban}",
                 Personel = i.Personel.AdSoyad,
                 Aciklama = i.Aciklama ?? ""
             })

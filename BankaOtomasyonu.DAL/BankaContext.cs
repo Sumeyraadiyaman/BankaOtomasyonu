@@ -100,6 +100,9 @@ public class BankaContext : DbContext
             e.Property(i => i.IslemTuru).HasConversion<string>().HasMaxLength(20);
             e.Property(i => i.Tutar).HasPrecision(18, 2);
             e.Property(i => i.Aciklama).HasMaxLength(250);
+            e.Property(i => i.AliciIban).HasMaxLength(26);
+            e.Property(i => i.AliciAdSoyad).HasMaxLength(100);
+            e.Property(i => i.Masraf).HasPrecision(18, 2);
 
             e.HasOne(i => i.Hesap)
              .WithMany()

@@ -28,6 +28,11 @@ public class Islem
     public int? KarsiHesapId { get; set; }
     public Hesap? KarsiHesap { get; set; }
 
+    // EFT'de alıcı başka bankada olduğu için hesap yerine bilgileri yazı olarak saklanır
+    public string? AliciIban { get; set; }
+    public string? AliciAdSoyad { get; set; }
+    public decimal Masraf { get; set; }
+
     public int PersonelId { get; set; }
     public Personel Personel { get; set; } = null!;
 }

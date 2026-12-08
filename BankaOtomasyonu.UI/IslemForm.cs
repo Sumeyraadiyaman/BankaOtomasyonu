@@ -21,10 +21,13 @@ public partial class IslemForm : KernelForm
     private readonly RadioGroup rdTur = new();
     private readonly SpinEdit spnTutar = new();
     private readonly LookUpEdit lkpAlici = new();
+    private readonly TextEdit txtEftIban = new();
+    private readonly TextEdit txtEftAd = new();
     private readonly TextEdit txtAciklama = new();
     private readonly SimpleButton btnIslemYap = new();
     private readonly SimpleButton btnExcel = new();
     private readonly SimpleButton btnPdf = new();
+
     public IslemForm()
     {
         InitializeComponent();
@@ -67,8 +70,10 @@ public partial class IslemForm : KernelForm
         rdTur.Properties.Items.Add(new RadioGroupItem(IslemTuru.ParaYatirma, "Para Yatırma"));
         rdTur.Properties.Items.Add(new RadioGroupItem(IslemTuru.ParaCekme, "Para Çekme"));
         rdTur.Properties.Items.Add(new RadioGroupItem(IslemTuru.Havale, "Havale"));
+        rdTur.Properties.Items.Add(new RadioGroupItem(IslemTuru.Eft, "EFT"));
+        rdTur.Properties.Columns = 2;
         rdTur.EditValue = IslemTuru.ParaYatirma;
-        rdTur.SelectedIndexChanged += (s, e) => lkpAlici.Enabled = rdTur.EditValue is IslemTuru.Havale;
+        rdTur.SelectedIndexChanged += (s, e) => TurAlanlariniAyarla();
 
         spnTutar.Properties.MinValue = 0;
         spnTutar.Properties.MaxValue = 10_000_000;
@@ -76,7 +81,6 @@ public partial class IslemForm : KernelForm
         spnTutar.Properties.DisplayFormat.FormatType = FormatType.Numeric;
         spnTutar.Properties.DisplayFormat.FormatString = "N2";
 
-        lkpAlici.Enabled = false;
         lkpAlici.Properties.NullText = "Alıcı hesap seçin";
         lkpAlici.Properties.Columns.Add(new LookUpColumnInfo("Musteri", "Müşteri"));
         lkpAlici.Properties.Columns.Add(new LookUpColumnInfo("Iban", "IBAN"));
@@ -87,6 +91,12 @@ public partial class IslemForm : KernelForm
         lkpAlici.Properties.TextEditStyle = TextEditStyles.Standard;
         lkpAlici.Properties.SearchMode = SearchMode.AutoFilter;
         lkpAlici.Properties.AutoSearchColumnIndex = 0;
+
+        txtEftIban.Properties.MaxLength = 32;
+        txtEftIban.Properties.NullValuePrompt = "TR00 0000 0000 0000 0000 0000 00";
+        txtEftIban.Properties.NullValuePromptShowForEmptyValue = true;
+        txtEftAd.Properties.MaxLength = 100;
+        TurAlanlariniAyarla();
 
         lblBakiye.Text = "-";
         btnIslemYap.Text = "İşlemi Yap";
@@ -102,6 +112,8 @@ public partial class IslemForm : KernelForm
         layout.Root.AddItem("İşlem Türü", rdTur);
         layout.Root.AddItem("Tutar", spnTutar);
         layout.Root.AddItem("Alıcı Hesap", lkpAlici);
+        layout.Root.AddItem("EFT Alıcı IBAN", txtEftIban);
+        layout.Root.AddItem("EFT Alıcı Ad Soyad", txtEftAd);
         layout.Root.AddItem("Açıklama", txtAciklama);
         layout.Root.AddItem("", btnIslemYap).TextVisible = false;
         layout.Root.AddItem("", btnExcel).TextVisible = false;
@@ -152,6 +164,16 @@ public partial class IslemForm : KernelForm
             gridView.Columns[sutun].Caption = baslik;
     }
 
+    // ---------- Seçilen işlem türüne göre kutuları aç/kapat ----------
+    private void TurAlanlariniAyarla()
+    {
+        lkpAlici.Enabled = rdTur.EditValue is IslemTuru.Havale;
+
+        bool eft = rdTur.EditValue is IslemTuru.Eft;
+        txtEftIban.Enabled = eft;
+        txtEftAd.Enabled = eft;
+    }
+
     private void BakiyeyiGoster()
     {
         var hesap = lkpHesap.GetSelectedDataRow() as HesapListeSatiri;
@@ -185,12 +207,24 @@ public partial class IslemForm : KernelForm
 
                     _islemServisi.HavaleYap(hesapId, aliciIban, tutar, Oturum.PersonelId, aciklama);
                     break;
+
+                case IslemTuru.Eft:
+                    var onay = XtraMessageBox.Show(
+                        $"{tutar:N2} TL tutarındaki EFT için {IslemServisi.EftMasrafi:N2} TL masraf alınacaktır. Onaylıyor musunuz?",
+                        "EFT Onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (onay != DialogResult.Yes)
+                        return;
+
+                    _islemServisi.EftYap(hesapId, txtEftIban.Text, txtEftAd.Text, tutar, Oturum.PersonelId, aciklama);
+                    break;
             }
 
             XtraMessageBox.Show("İşlem başarıyla tamamlandı.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             spnTutar.Value = 0;
             lkpAlici.EditValue = null;
+            txtEftIban.Text = "";
+            txtEftAd.Text = "";
             txtAciklama.Text = "";
             Yenile();
         }
