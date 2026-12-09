@@ -120,7 +120,10 @@ public partial class MusteriForm : KernelForm
         BaslikVer("Yas", "Yaş");
         BaslikVer("AylikGelir", "Aylık Gelir");
         if (gridView.Columns["AylikGelir"] != null)
+        {
+            gridView.Columns["AylikGelir"].DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             gridView.Columns["AylikGelir"].DisplayFormat.FormatString = "N2";
+        }
 
         gridView.BestFitColumns();
         Gorunum.PasifleriSoluklastir(gridView);

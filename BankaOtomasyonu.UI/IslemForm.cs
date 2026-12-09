@@ -53,7 +53,7 @@ public partial class IslemForm : KernelForm
         Gorunum.TabloAyarla(gridView);
 
         // Sağ: yeni işlem paneli
-        var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 400 };
+        var sagPanel = new PanelControl { Dock = DockStyle.Right, Width = 460 };
         var layout = new LayoutControl { Dock = DockStyle.Fill };
         sagPanel.Controls.Add(layout);
 
@@ -209,6 +209,8 @@ public partial class IslemForm : KernelForm
                     break;
 
                 case IslemTuru.Eft:
+                    if (tutar <= 0)
+                        throw new ArgumentException("İşlem tutarı 0'dan büyük olmalıdır.");
                     var onay = XtraMessageBox.Show(
                         $"{tutar:N2} TL tutarındaki EFT için {IslemServisi.EftMasrafi:N2} TL masraf alınacaktır. Onaylıyor musunuz?",
                         "EFT Onayı", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
