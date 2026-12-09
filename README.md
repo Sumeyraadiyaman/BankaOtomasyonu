@@ -131,7 +131,77 @@ Visual Studio'da `BankaOtomasyonu.slnx` dosyasını açın, başlangıç projesi
 
 ## 📸 Ekran Görüntüleri
 
-*(Eklenecek)*
+### Personel girişi
+
+Şifre hash'lenerek saklanır, şifreyi göster/gizle düğmesi ve 3 hatalı denemede kilitlenme vardır.
+
+![Personel girişi](docs/ekran-goruntuleri/01-giris.png)
+
+### Ana sayfa
+
+Özet kartları, son 6 ayın işlem hacmi grafiği ve son işlemler.
+
+![Ana sayfa](docs/ekran-goruntuleri/02-ana-sayfa.png)
+
+### Müşteri yönetimi
+
+Arama kutulu liste, sağda seçili müşterinin bilgileri.
+
+![Müşteri yönetimi](docs/ekran-goruntuleri/03-musteriler.png)
+
+### Girdi doğrulama
+
+Hatalı girişlerde kullanıcıya anlaşılır uyarı mesajı gösterilir.
+
+![Girdi doğrulama](docs/ekran-goruntuleri/04-dogrulama.png)
+
+### Hesap yönetimi
+
+Vadeli ve vadesiz hesaplar; seçili hesabın IBAN, bakiye, faiz ve vade bilgileri.
+
+![Hesap yönetimi](docs/ekran-goruntuleri/05-hesaplar.png)
+
+### Havale
+
+Alıcı hesap, müşteri adına göre aranabilir listeden seçilir.
+
+![Havale](docs/ekran-goruntuleri/06-havale.png)
+
+### EFT
+
+Başka bankaya gönderim; IBAN mod-97 ile doğrulanır, masraf işlemden önce onaylatılır.
+
+![EFT](docs/ekran-goruntuleri/07-eft.png)
+
+### Yapay zeka ile müşteri analizi
+
+Uygun ürünlere kural motoru karar verir, yerel dil modeli (Ollama) müşteriye özel bir değerlendirme yazar.
+
+![Yapay zeka ile müşteri analizi](docs/ekran-goruntuleri/08-yapay-zeka.png)
+
+### Şube yönetimi
+
+Yalnızca Yönetici rolü erişebilir.
+
+![Şube yönetimi](docs/ekran-goruntuleri/09-subeler.png)
+
+### Personel yönetimi
+
+Rol ve şube ataması, şifre değiştirme.
+
+![Personel yönetimi](docs/ekran-goruntuleri/10-personeller.png)
+
+### PDF dışa aktarma
+
+İşlem dökümü başlık ve sayfa numarasıyla PDF olarak kaydedilir.
+
+![PDF dışa aktarma](docs/ekran-goruntuleri/11-pdf.png)
+
+### Rol tabanlı yetkilendirme
+
+Gişe görevlisi ile girişte Yönetim menüsü görünmez.
+
+![Rol tabanlı yetkilendirme](docs/ekran-goruntuleri/12-gise-gorevlisi.png)
 
 ## 🔒 Güvenlik Notları
 
