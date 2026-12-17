@@ -73,6 +73,12 @@ ER şeması ve tasarım kararları: [docs/veritabani-tasarimi.md](docs/veritaban
 
 ## 🚀 Kurulum ve Çalıştırma
 
+### ⚡ Hızlı Kurulum (Önerilen)
+
+Uygulamayı derlemekle uğraşmadan doğrudan kurmak için son sürüm kurulum dosyasını indirebilirsiniz (kurulum notu `.zip` dosyasının içerisindedir):
+
+[![Kurulum Dosyasını İndir](https://img.shields.io/badge/İndir-Kernel%20Bank%20Setup-2ea44f?style=for-the-badge&logo=windows)](https://github.com/Sumeyraadiyaman/BankaOtomasyonu/releases/latest)
+
 ### Gereksinimler
 
 - Visual Studio 2026 (.NET masaüstü geliştirme iş yükü)
